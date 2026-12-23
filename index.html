@@ -233,7 +233,7 @@ footer small{max-width:22rem;opacity:.9}
   <li><a href="#janji">Janji netizen</a></li>
   <li><a href="#sim">Simulasi</a></li>
   <li><a href="#kamus">Kamus</a></li>
-  <li><a href="#tryout">Try out</a></li>
+  <li><a href="#tryout">kuis</a></li>
   <li><a href="#ranking">Ranking</a></li>
   <li id="navAdminItem" hidden><a href="#admin">Admin CRUD</a></li>
 </ul>
@@ -246,7 +246,7 @@ footer small{max-width:22rem;opacity:.9}
 <div>
 <h1><span><b>Tahan jempolmu.</b></span><span><b>Tanyakan dulu</b></span><span><b>pada Pancasila.</b></span></h1>
 <p class="lead">Hoaks, deepfake, dan ujaran kebencian menyebar lewat satu gerakan kecil: menekan tombol bagikan. Modul ini menunjukkan bagaimana lima sila bekerja sebagai pertimbangan sehari-hari di lini masa.</p>
-<a class="btn" href="#sila">Mulai dari lima sila</a><a class="btn o" href="#tryout">Ikut Try out</a>
+<a class="btn" href="#sila">Mulai dari lima sila</a><a class="btn o" href="#tryout">Ikut kuis</a>
 </div>
 <div class="post" id="hp">
 <div class="who"><i>!</i><b>@info_heboh24</b><span>baru saja</span></div>
@@ -313,11 +313,11 @@ footer small{max-width:22rem;opacity:.9}
 </div></section>
 
 <section id="tryout"><div class="wrap">
-<div class="sh"><h2>Try out etika digital</h2><p>Setiap mahasiswa hanya memiliki <strong>1 kali kesempatan</strong> mengerjakan try out. Jika ingin membuka ulang, admin harus me-reset percobaan.</p></div>
+<div class="sh"><h2>kuis etika digital</h2><p>Setiap mahasiswa hanya memiliki <strong>1 kali kesempatan</strong> mengerjakan kuis. Jika ingin membuka ulang, admin harus me-reset percobaan.</p></div>
 <div class="card">
   <div id="toGate" class="gate-box">
     <h3>Belum masuk akun mahasiswa</h3>
-    <p>Masuk atau daftar terlebih dahulu menggunakan <strong>Nama</strong>, <strong>NIM</strong>, dan <strong>Kelas</strong> agar hasil try out langsung tercatat di papan ranking.</p>
+    <p>Masuk atau daftar terlebih dahulu menggunakan <strong>Nama</strong>, <strong>NIM</strong>, dan <strong>Kelas</strong> agar hasil kuis langsung tercatat di papan ranking.</p>
     <button class="btn" id="toLoginBtn">Masuk / Daftar Sekarang</button>
   </div>
   <div id="toQuiz" hidden>
@@ -326,7 +326,7 @@ footer small{max-width:22rem;opacity:.9}
       <span id="toQuestionCount">0 soal pilihan ganda</span>
     </div>
     <div id="toLockBanner" class="lock-note" hidden>
-      Kamu sudah mengikuti try out ini dan tidak dapat mengulanginya. Hubungi admin jika memerlukan reset percobaan.
+      Kamu sudah mengikuti kuis ini dan tidak dapat mengulanginya. Hubungi admin jika memerlukan reset percobaan.
     </div>
     <form id="quizForm"></form>
     <p class="msg-err" id="quizErr"></p>
@@ -343,7 +343,7 @@ footer small{max-width:22rem;opacity:.9}
 </div></section>
 
 <section id="ranking"><div class="wrap">
-<div class="sh"><h2>Ranking mahasiswa</h2><p>Urutan berdasarkan skor tertinggi dari peserta yang sudah menyelesaikan try out.</p></div>
+<div class="sh"><h2>Ranking mahasiswa</h2><p>Urutan berdasarkan skor tertinggi dari peserta yang sudah menyelesaikan kuis.</p></div>
 <div class="rank-tools">
   <span id="rankSummary" style="font-weight:600">Memuat data...</span>
 </div>
@@ -365,10 +365,10 @@ footer small{max-width:22rem;opacity:.9}
 </div></section>
 
 <section id="admin" hidden><div class="wrap">
-<div class="sh"><h2>Panel Admin CRUD</h2><p>Kelola bank soal try out (Create, Read, Update, Delete) serta atur status percobaan dan skor mahasiswa.</p></div>
+<div class="sh"><h2>Panel Admin CRUD</h2><p>Kelola bank soal kuis (Create, Read, Update, Delete) serta atur status percobaan dan skor mahasiswa.</p></div>
 <div class="admin-card">
   <div class="admin-tabs">
-    <button type="button" id="admTabSoal" aria-pressed="true">CRUD Soal Try Out</button>
+    <button type="button" id="admTabSoal" aria-pressed="true">CRUD Soal kuis</button>
     <button type="button" id="admTabPeserta" aria-pressed="false">Kelola Mahasiswa & Reset</button>
   </div>
 
@@ -377,7 +377,7 @@ footer small{max-width:22rem;opacity:.9}
       <input type="hidden" id="editSoalId">
       <div class="field full">
         <label for="inPertanyaan">Pertanyaan</label>
-        <input id="inPertanyaan" type="text" placeholder="Tulis soal try out..." required>
+        <input id="inPertanyaan" type="text" placeholder="Tulis soal kuis..." required>
       </div>
       <div class="field"><label for="opt0">Pilihan A</label><input id="opt0" type="text" required></div>
       <div class="field"><label for="opt1">Pilihan B</label><input id="opt1" type="text" required></div>
@@ -691,9 +691,9 @@ function renderQuiz(){
 $('#submitQuizBtn').onclick=async()=>{
   if(!curUser){openModal('login');return}
   const qs=cacheQuestions;
-  if(!qs.length){$('#quizErr').textContent='Belum ada soal try out.';return}
+  if(!qs.length){$('#quizErr').textContent='Belum ada soal kuis.';return}
   if(cacheAttempts[curUser.nim]&&!isAdmin()){
-    $('#quizErr').textContent='Kamu sudah mengikuti try out dan tidak bisa mengulang.';return;
+    $('#quizErr').textContent='Kamu sudah mengikuti kuis dan tidak bisa mengulang.';return;
   }
 
   let unanswered=0,benar=0;
@@ -737,7 +737,7 @@ function buildRankList(){
 
 function renderRanking(){
   const list=buildRankList();
-  $('#rankSummary').textContent=`Total peserta sudah try out: ${list.length} mahasiswa`;
+  $('#rankSummary').textContent=`Total peserta sudah kuis: ${list.length} mahasiswa`;
   $('#rankBody').innerHTML=list.length?list.map((s,i)=>{
     const r=i+1;
     const isMe=curUser&&s.nim.toLowerCase()===curUser.nim.toLowerCase();
@@ -749,7 +749,7 @@ function renderRanking(){
       <td><span class="pill-muted">Selesai (Terkunci)</span></td>
       <td><span class="pill-score">${s.skor}</span></td>
     </tr>`;
-  }).join(''):'<tr><td colspan="6">Belum ada mahasiswa yang menyelesaikan try out.</td></tr>';
+  }).join(''):'<tr><td colspan="6">Belum ada mahasiswa yang menyelesaikan kuis.</td></tr>';
 }
 
 // ===== ADMIN CRUD =====
@@ -838,7 +838,7 @@ function renderAdminPeserta(){
       <td>${att?'1x (Terkunci)':'Belum'}</td>
       <td>${att?`<span class="pill-score">${att.skor}</span>`:'-'}</td>
       <td class="act-grp">
-        ${att?`<button class="nav-btn ok" type="button" onclick="editSkorMhs('${u.nim}')">Edit Skor</button><button class="nav-btn" type="button" onclick="resetPercobaanMhs('${u.nim}')">Reset Try Out</button>`:''}
+        ${att?`<button class="nav-btn ok" type="button" onclick="editSkorMhs('${u.nim}')">Edit Skor</button><button class="nav-btn" type="button" onclick="resetPercobaanMhs('${u.nim}')">Reset kuis</button>`:''}
         <button class="nav-btn danger" type="button" onclick="hapusMhs('${u.nim}')">Hapus Akun</button>
       </td>
     </tr>`;
