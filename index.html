@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pancasila di Era Digital: Tahan Jempolmu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101B4F;--red:#E4202D;--sun:#FFC72C;--leaf:#0F8A5F;--sky:#2F6BFF;--mist:#EDF1FB;--w:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 'Public Sans',sans-serif;color:var(--navy);background:var(--w)}
+h1,h2,h3,.d{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.025em}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+nav{position:sticky;top:0;z-index:20;background:var(--w);border-bottom:3px solid var(--navy)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 1.15rem 'Bricolage Grotesque';text-decoration:none;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.logo i{width:22px;height:22px;background:linear-gradient(var(--red) 50%,var(--w) 50%);border:2.5px solid var(--navy);border-radius:50%;flex:none}
+nav ul{display:flex;gap:20px;list-style:none;padding:0;font-weight:500;font-size:.95rem;align-items:center}
+nav ul a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav ul a:hover{border-color:var(--red)}
+.nav-auth{display:flex;align-items:center;gap:10px;flex:none}
+.nav-btn{padding:7px 16px;border:2.5px solid var(--navy);border-radius:999px;background:var(--sun);font-weight:700;font-size:.88rem;transition:transform .12s,box-shadow .12s;white-space:nowrap}
+.nav-btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--navy)}
+.nav-btn.out{background:var(--w);font-weight:600}
+.nav-btn.danger{background:var(--red);color:#fff}
+.nav-btn.ok{background:var(--leaf);color:#fff}
+.nav-user{font-size:.86rem;font-weight:600;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* hero */
+.hero{padding:72px 0 88px;background:var(--sun);border-bottom:3px solid var(--navy)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+h1{font-size:clamp(2.8rem,6.6vw,5.6rem);font-weight:800}
+h1 span{display:block;overflow:hidden}
+h1 span b{display:block;font-weight:800;transform:translateY(105%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+h1 span:nth-child(2) b{animation-delay:.12s}h1 span:nth-child(3) b{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.lead{max-width:34rem;margin:28px 0 32px;font-size:1.15rem}
+.btn{display:inline-block;padding:14px 26px;border:3px solid var(--navy);border-radius:999px;font-weight:600;text-decoration:none;background:var(--navy);color:var(--w);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--red)}
+.btn.o{background:transparent;color:var(--navy);margin-left:10px}
+.btn.sm{padding:9px 16px;font-size:.9rem;border-width:2.5px}
+.post{background:var(--w);border:3px solid var(--navy);border-radius:20px;padding:22px;box-shadow:8px 8px 0 var(--navy)}
+.who{display:flex;align-items:center;gap:10px;font-size:.9rem;margin-bottom:12px}
+.who i{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 1rem 'Bricolage Grotesque';font-style:normal}
+.who span{margin-left:auto;opacity:.6}
+.post p.t{font:800 1.3rem/1.2 'Bricolage Grotesque'}
+.post .sb{margin-top:18px;width:100%;padding:12px;border:3px solid var(--navy);border-radius:12px;background:var(--red);color:#fff;font-weight:600}
+#gate{margin-top:16px;padding-top:16px;border-top:3px dashed var(--navy)}
+#gate h3{font-size:1.15rem;margin-bottom:8px}
+#gate label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.95rem}
+#gate input{width:20px;height:20px;accent-color:var(--leaf);margin-top:3px;flex:none}
+#verdict{margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:600;font-size:.95rem;background:var(--mist)}
+#verdict.ok{background:var(--leaf);color:#fff}
+.tick{overflow:hidden;background:var(--navy);color:var(--w);border-bottom:3px solid var(--navy)}
+.tick div{display:flex;width:max-content;animation:m 38s linear infinite;padding:14px 0;font:800 1.25rem 'Bricolage Grotesque'}
+.tick span{padding:0 26px;white-space:nowrap}.tick span:nth-child(even){color:var(--sun)}
+@keyframes m{to{transform:translateX(-50%)}}
+
+/* heads */
+.sh{max-width:46rem;margin-bottom:48px}
+.sh h2{font-size:clamp(2.2rem,4.8vw,3.8rem);font-weight:800;margin-bottom:16px}
+.sh p{font-size:1.1rem;opacity:.85}
+
+/* sila */
+#sila{padding-bottom:0}
+.bands{border-top:3px solid var(--navy)}
+.band{border-bottom:3px solid var(--navy)}
+.c1{background:var(--sun)}.c2{background:var(--red);color:#fff}.c3{background:var(--sky);color:#fff}.c4{background:var(--navy);color:#fff}.c5{background:var(--leaf);color:#fff}
+.bh{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:90px 1fr 84px;gap:20px;align-items:center;width:100%;padding:22px 24px;max-width:1160px;margin:0 auto}
+.bh:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.num{font:800 4.4rem/1 'Bricolage Grotesque'}
+.bt b{display:block;font:800 clamp(1.3rem,3vw,2.2rem)/1.1 'Bricolage Grotesque';letter-spacing:-.02em}
+.bt em{font-style:normal;opacity:.85;font-size:.98rem}
+.bh svg{width:72px;height:72px;transition:transform .4s}
+.band.open .bh svg{transform:rotate(-8deg) scale(1.12)}
+.bp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.band.open .bp{grid-template-rows:1fr}
+.bp>div{overflow:hidden}
+.bi{max-width:1160px;margin:0 auto;padding:6px 24px 36px 134px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.bi h4{font:800 1.05rem 'Bricolage Grotesque';margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid currentColor}
+.bi p{font-size:.98rem}
+
+/* pledge */
+#janji{background:var(--mist);border-top:3px solid var(--navy)}
+.pledge{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:40px;box-shadow:8px 8px 0 var(--navy)}
+.pledge h3{font-size:2rem;margin-bottom:10px}
+.bar{height:14px;border:3px solid var(--navy);border-radius:99px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.ck{display:flex;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:3px solid var(--navy);border-radius:14px;background:var(--w);transition:background .2s}
+.ck:hover{background:var(--mist)}
+.ck b{flex:none;width:26px;height:26px;border:3px solid var(--navy);border-radius:8px;display:grid;place-items:center;font-size:.9rem;color:var(--w)}
+.ck[aria-pressed=true]{background:var(--sun)}
+.ck[aria-pressed=true] b{background:var(--navy)}
+.ck span{font-size:.97rem}
+#stamp{grid-column:1/-1;display:none;border:4px dashed var(--red);border-radius:16px;padding:22px 26px;transform:rotate(-1.2deg);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+#stamp.on{display:block}
+@keyframes pop{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+#stamp .d{font-size:1.7rem;font-weight:800;color:var(--red)}
+#stamp input{font:600 1rem 'Public Sans';border:3px solid var(--navy);border-radius:10px;padding:8px 12px;margin-top:10px;width:min(100%,320px)}
+
+/* sim */
+#sim{background:var(--navy);color:#fff}
+#sim .sh p{opacity:.8}
+.sg{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{padding:10px 18px;border:2.5px solid #fff;border-radius:99px;background:transparent;font-weight:600;font-size:.95rem}
+.tabs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.sw{display:flex;align-items:center;gap:16px;width:100%;padding:16px 18px;border:3px solid #fff;border-radius:16px;background:transparent;text-align:left;margin-bottom:28px}
+.sw .tr{flex:none;width:64px;height:34px;border-radius:99px;background:var(--red);position:relative;transition:background .3s}
+.sw .tr::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.sw[aria-pressed=true] .tr{background:var(--leaf)}
+.sw[aria-pressed=true] .tr::after{transform:translateX(30px)}
+.sw b{display:block;font:800 1.2rem 'Bricolage Grotesque'}
+.mt{margin-bottom:16px}
+.mt div{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:5px}
+.mt .tk{height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.mt .tk i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1),background .3s}
+#insight{margin-top:24px;padding:18px 20px;border-left:6px solid var(--sun);background:rgba(255,255,255,.08);font-size:1rem}
+.feed .post{color:var(--navy);box-shadow:8px 8px 0 var(--sun)}
+.feed .cm{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--mist);font-size:.93rem;animation:fi .4s both}
+.feed .cm:nth-of-type(2){animation-delay:.1s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.feed .cm b{color:var(--red)}.feed.ok .cm b{color:var(--leaf)}
+
+/* kamus */
+#kamus dl{border-top:3px solid var(--navy)}
+#kamus .row{display:grid;grid-template-columns:1fr 1.3fr 150px;gap:32px;align-items:baseline;padding:28px 12px;border-bottom:3px solid var(--navy);transition:background .2s}
+#kamus .row:hover{background:var(--sun)}
+#kamus dt{font:800 clamp(1.5rem,3vw,2.3rem)/1.05 'Bricolage Grotesque';letter-spacing:-.02em}
+#kamus dd{margin:0;font-size:1rem}
+#kamus dd.s{font-weight:600;text-align:right}
+
+/* tryout */
+#tryout{background:var(--sun);border-top:3px solid var(--navy)}
+.card{background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:36px;box-shadow:8px 8px 0 var(--navy)}
+.gate-box{text-align:center;padding:24px 12px}
+.gate-box h3{font-size:1.8rem;margin-bottom:12px}
+.gate-box p{max-width:34rem;margin:0 auto 24px;opacity:.85}
+.q-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:24px;border-bottom:3px dashed var(--navy);font-weight:600;font-size:.95rem}
+.q-item{padding:20px 0;border-bottom:2px solid var(--mist)}
+.q-item:last-of-type{border-bottom:none}
+.q-item h4{font:800 1.15rem/1.35 'Bricolage Grotesque';margin-bottom:14px}
+.q-opts{display:grid;gap:10px}
+.q-opt{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:2.5px solid var(--navy);border-radius:12px;cursor:pointer;transition:background .15s}
+.q-opt:hover{background:var(--mist)}
+.q-opt input{accent-color:var(--navy);width:18px;height:18px;margin-top:3px;flex:none}
+.q-opt.selected{background:var(--sun)}
+.q-opt.correct{background:var(--leaf);color:#fff;border-color:var(--navy)}
+.q-opt.wrong{background:var(--red);color:#fff;border-color:var(--navy)}
+.to-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.to-res{margin-top:24px;padding:24px;border:3px solid var(--navy);border-radius:18px;background:var(--mist);display:none}
+.to-res.on{display:block}
+.to-score{font:800 clamp(2rem,4vw,3rem)/1.1 'Bricolage Grotesque';color:var(--red);margin-bottom:6px}
+.to-res p{margin-bottom:10px}
+.lock-note{padding:14px 18px;border:2.5px solid var(--navy);border-radius:14px;background:var(--mist);font-weight:600;margin-bottom:20px}
+.msg-err{color:var(--red);font-weight:600;font-size:.95rem;margin-top:10px}
+
+/* ranking */
+#ranking{background:var(--mist);border-top:3px solid var(--navy)}
+.rank-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.rank-wrap{overflow-x:auto;background:var(--w);border:3px solid var(--navy);border-radius:20px;box-shadow:8px 8px 0 var(--navy)}
+table.rt{width:100%;border-collapse:collapse;min-width:620px}
+.rt th,.rt td{padding:14px 16px;text-align:left;border-bottom:2px solid var(--mist)}
+.rt th{background:var(--navy);color:var(--w);font:700 .88rem 'Bricolage Grotesque';letter-spacing:.02em;text-transform:uppercase}
+.rt tr:last-child td{border-bottom:none}
+.rt tr.me{background:var(--sun);font-weight:700}
+.badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:2.5px solid var(--navy);border-radius:999px;font:800 .95rem 'Bricolage Grotesque';background:var(--w)}
+.r1 .badge{background:var(--sun)}
+.r2 .badge{background:#DCE3F2}
+.r3 .badge{background:#F5C6A5}
+.pill-score{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--leaf);color:#fff;font-weight:700;font-size:.9rem}
+.pill-muted{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--navy);font-weight:600;font-size:.82rem}
+
+/* admin crud */
+#admin{background:var(--navy);color:#fff;border-top:3px solid var(--navy)}
+#admin .sh p{opacity:.85}
+.admin-card{background:var(--w);color:var(--navy);border:3px solid var(--navy);border-radius:24px;padding:32px;box-shadow:8px 8px 0 var(--sun)}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.admin-tabs button{padding:10px 18px;border:2.5px solid var(--navy);border-radius:999px;background:var(--w);font-weight:700}
+.admin-tabs button[aria-pressed=true]{background:var(--sun)}
+.crud-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;padding:20px;border:2.5px solid var(--navy);border-radius:18px;background:var(--mist)}
+.crud-form .full{grid-column:1/-1}
+.crud-list{display:grid;gap:12px}
+.q-crud-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:16px;border:2.5px solid var(--navy);border-radius:14px;background:var(--w)}
+.q-crud-row small{display:block;opacity:.75;margin-top:4px}
+.act-grp{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(16,27,79,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.m-box{background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:32px;width:min(100%,440px);box-shadow:10px 10px 0 var(--red);position:relative}
+.m-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border:2.5px solid var(--navy);border-radius:50%;background:var(--w);font-weight:800}
+.m-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.m-tabs button{padding:10px;border:2.5px solid var(--navy);border-radius:12px;background:var(--w);font-weight:700}
+.m-tabs button[aria-pressed=true]{background:var(--sun)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+.field input,.field select{width:100%;padding:11px 14px;border:2.5px solid var(--navy);border-radius:12px;font:inherit;background:#fff}
+.m-err{color:var(--red);font-size:.9rem;font-weight:600;min-height:1.2em;margin:6px 0 12px}
+.m-box .btn{width:100%;text-align:center}
+
+footer{background:var(--red);color:#fff;padding:48px 0;border-top:3px solid var(--navy)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer p.d{font-size:1.7rem;font-weight:800;max-width:30rem}
+footer small{max-width:22rem;opacity:.9}
+
+@media(max-width:1020px){nav ul{display:none}}
+@media(max-width:860px){
+  section{padding:68px 0}
+  .hero .wrap,.sg,.pledge,.crud-form{grid-template-columns:1fr}
+  .bh{grid-template-columns:52px 1fr 48px;gap:12px;padding:18px 20px}.num{font-size:2.6rem}.bh svg{width:48px;height:48px}
+  .bi{grid-template-columns:1fr;padding:4px 20px 28px;gap:20px}
+  .pledge,.card,.admin-card{padding:24px}
+  .q-crud-row{flex-direction:column}
+  #kamus .row{grid-template-columns:1fr;gap:8px}#kamus dd.s{text-align:left}
+  .btn.o{margin:10px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span b{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#"><i></i>Pancasila.digital</a>
+<ul>
+  <li><a href="#sila">Lima sila</a></li>
+  <li><a href="#janji">Janji netizen</a></li>
+  <li><a href="#sim">Simulasi</a></li>
+  <li><a href="#kamus">Kamus</a></li>
+  <li><a href="#tryout">Try out</a></li>
+  <li><a href="#ranking">Ranking</a></li>
+  <li id="navAdminItem" hidden><a href="#admin">Admin CRUD</a></li>
+</ul>
+<div class="nav-auth" id="navAuth">
+  <button class="nav-btn" id="openAuthBtn">Masuk / Daftar</button>
+</div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<h1><span><b>Tahan jempolmu.</b></span><span><b>Tanyakan dulu</b></span><span><b>pada Pancasila.</b></span></h1>
+<p class="lead">Hoaks, deepfake, dan ujaran kebencian menyebar lewat satu gerakan kecil: menekan tombol bagikan. Modul ini menunjukkan bagaimana lima sila bekerja sebagai pertimbangan sehari-hari di lini masa.</p>
+<a class="btn" href="#sila">Mulai dari lima sila</a><a class="btn o" href="#tryout">Ikut Try out</a>
+</div>
+<div class="post" id="hp">
+<div class="who"><i>!</i><b>@info_heboh24</b><span>baru saja</span></div>
+<p class="t">“KATANYA BESOK SERVER KAMPUS DIHAPUS DAN SEMUA NILAI HILANG!! SEBARKAN SEKARANG!!”</p>
+<button class="sb" id="shareBtn" aria-expanded="false">Bagikan ke 12 grup</button>
+<div id="gate" hidden>
+<h3>Tahan dulu. Jawab jujur:</h3>
+<label><input type="checkbox"> Ada sumber resminya, bukan sekadar “katanya”.</label>
+<label><input type="checkbox"> Isinya tidak memancing panik atau kebencian.</label>
+<label><input type="checkbox"> Orang yang menerimanya terbantu, bukan terbebani.</label>
+<p id="verdict" aria-live="polite">Belum ada jawaban. Coba centang yang benar-benar kamu tahu.</p>
+</div>
+</div>
+</div></header>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section id="sila"><div class="wrap">
+<div class="sh"><h2>Lima sila, lima kebiasaan di layar</h2><p>Buka tiap sila untuk melihat mengapa ia penting, seperti apa wujudnya di media sosial, dan satu hal yang bisa kamu lakukan hari ini.</p></div>
+</div>
+<div class="bands" id="bands"></div>
+</section>
+
+<section id="janji"><div class="wrap">
+<div class="sh"><h2>Dari paham jadi kebiasaan</h2><p>Pancasila baru berarti kalau dijalankan. Pilih tiga kebiasaan di bawah, satu dari tiap sila yang paling sering diuji di media sosial.</p></div>
+<div class="pledge">
+<div>
+<h3>Janji netizen</h3>
+<p>Setelah ketiganya terpilih, janjimu bisa diberi nama.</p>
+<div class="bar"><i id="bar"></i></div>
+</div>
+<div>
+<button class="ck" aria-pressed="false"><b></b><span><strong>Saring sebelum sharing (Sila ke-3).</strong> Kuperiksa sumbernya sebelum membagikan berita ke grup.</span></button>
+<button class="ck" aria-pressed="false"><b></b><span><strong>Berempati (Sila ke-2).</strong> Komentarku sopan dan aku tidak menyebar data pribadi orang lain.</span></button>
+<button class="ck" aria-pressed="false"><b></b><span><strong>Memberi kredit (Sila ke-5).</strong> Kusebut pembuat aslinya saat membagikan karya.</span></button>
+</div>
+<div id="stamp"><p class="d">Janji <span id="nm">netizen</span></p><p>Aku menjaga ruang digital Indonesia tetap jujur dan beradab.</p><input id="nameIn" placeholder="Tulis namamu" aria-label="Nama untuk janji"></div>
+</div>
+</div></section>
+
+<section id="sim"><div class="wrap">
+<div class="sh"><h2>Satu postingan, dua cara merespons</h2><p>Pilih skenario, lalu nyalakan saringan Pancasila dan lihat apa yang berubah pada lini masa.</p></div>
+<div class="sg">
+<div>
+<div class="tabs" id="tabs"></div>
+<button class="sw" id="sw" aria-pressed="false"><span class="tr"></span><span><b id="swT">Mode impulsif</b><span id="swD">Langsung bagikan dan komentar.</span></span></button>
+<div id="meters"></div>
+<p id="insight"></p>
+</div>
+<div class="feed" id="feed">
+<div class="post"><div class="who"><i id="av">!</i><b id="au"></b><span>baru saja</span></div><p class="t" id="pb"></p><div id="cms"></div></div>
+</div>
+</div>
+</div></section>
+
+<section id="kamus"><div class="wrap">
+<div class="sh"><h2>Kamus gaul etika digital</h2><p>Empat istilah yang sering dipakai, dan sila yang berdiri di belakangnya.</p></div>
+<dl>
+<div class="row"><dt>Saring sebelum sharing</dt><dd>Memeriksa informasi sebelum menekan tombol bagikan, supaya disinformasi dan adu domba tidak ikut menyebar.</dd><dd class="s">Sila ke-3</dd></div>
+<div class="row"><dt>Digital empathy</dt><dd>Mengingat bahwa setiap akun dimiliki manusia sungguhan yang punya perasaan. Dasar untuk menolak cyberbullying dan body shaming.</dd><dd class="s">Sila ke-2</dd></div>
+<div class="row"><dt>Diskusi sehat</dt><dd>Berdebat dengan data dan nalar jernih, mengutamakan musyawarah, dan tidak memakai akun bot atau buzzer untuk menyerang opini lain.</dd><dd class="s">Sila ke-4</dd></div>
+<div class="row"><dt>Jejak digital</dt><dd>Rekam semua komentar, unggahan, dan kredit karya. Mencantumkan sumber dan tidak membajak membangun reputasi yang bertanggung jawab.</dd><dd class="s">Sila ke-5</dd></div>
+</dl>
+</div></section>
+
+<section id="tryout"><div class="wrap">
+<div class="sh"><h2>Try out etika digital</h2><p>Setiap mahasiswa hanya memiliki <strong>1 kali kesempatan</strong> mengerjakan try out. Jika ingin membuka ulang, admin harus me-reset percobaan.</p></div>
+<div class="card">
+  <div id="toGate" class="gate-box">
+    <h3>Belum masuk akun mahasiswa</h3>
+    <p>Masuk atau daftar terlebih dahulu menggunakan <strong>Nama</strong>, <strong>NIM</strong>, dan <strong>Kelas</strong> agar hasil try out langsung tercatat di papan ranking.</p>
+    <button class="btn" id="toLoginBtn">Masuk / Daftar Sekarang</button>
+  </div>
+  <div id="toQuiz" hidden>
+    <div class="q-meta">
+      <span id="toUserInfo">Mahasiswa: -</span>
+      <span id="toQuestionCount">0 soal pilihan ganda</span>
+    </div>
+    <div id="toLockBanner" class="lock-note" hidden>
+      Kamu sudah mengikuti try out ini dan tidak dapat mengulanginya. Hubungi admin jika memerlukan reset percobaan.
+    </div>
+    <form id="quizForm"></form>
+    <p class="msg-err" id="quizErr"></p>
+    <div class="to-actions">
+      <button class="btn" id="submitQuizBtn" type="button">Kumpulkan Jawaban</button>
+    </div>
+    <div class="to-res" id="quizRes" aria-live="polite">
+      <div class="to-score" id="resScore">Skor: 0</div>
+      <p id="resDetail"></p>
+      <a class="btn" href="#ranking">Lihat Peringkat</a>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<section id="ranking"><div class="wrap">
+<div class="sh"><h2>Ranking mahasiswa</h2><p>Urutan berdasarkan skor tertinggi dari peserta yang sudah menyelesaikan try out.</p></div>
+<div class="rank-tools">
+  <span id="rankSummary" style="font-weight:600">Memuat data...</span>
+</div>
+<div class="rank-wrap">
+  <table class="rt">
+    <thead>
+      <tr>
+        <th style="width:80px">Rank</th>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Kelas</th>
+        <th>Status</th>
+        <th>Skor</th>
+      </tr>
+    </thead>
+    <tbody id="rankBody"></tbody>
+  </table>
+</div>
+</div></section>
+
+<section id="admin" hidden><div class="wrap">
+<div class="sh"><h2>Panel Admin CRUD</h2><p>Kelola bank soal try out (Create, Read, Update, Delete) serta atur status percobaan dan skor mahasiswa.</p></div>
+<div class="admin-card">
+  <div class="admin-tabs">
+    <button type="button" id="admTabSoal" aria-pressed="true">CRUD Soal Try Out</button>
+    <button type="button" id="admTabPeserta" aria-pressed="false">Kelola Mahasiswa & Reset</button>
+  </div>
+
+  <div id="admSoalPanel">
+    <form class="crud-form" id="soalForm">
+      <input type="hidden" id="editSoalId">
+      <div class="field full">
+        <label for="inPertanyaan">Pertanyaan</label>
+        <input id="inPertanyaan" type="text" placeholder="Tulis soal try out..." required>
+      </div>
+      <div class="field"><label for="opt0">Pilihan A</label><input id="opt0" type="text" required></div>
+      <div class="field"><label for="opt1">Pilihan B</label><input id="opt1" type="text" required></div>
+      <div class="field"><label for="opt2">Pilihan C</label><input id="opt2" type="text" required></div>
+      <div class="field"><label for="opt3">Pilihan D</label><input id="opt3" type="text" required></div>
+      <div class="field">
+        <label for="inJawaban">Kunci Jawaban</label>
+        <select id="inJawaban">
+          <option value="0">A</option>
+          <option value="1">B</option>
+          <option value="2">C</option>
+          <option value="3">D</option>
+        </select>
+      </div>
+      <div class="act-grp" style="align-items:flex-end;margin-bottom:14px">
+        <button class="btn sm" type="submit" id="saveSoalBtn">Tambah Soal</button>
+        <button class="nav-btn out" type="button" id="cancelEditSoalBtn" hidden>Batal Edit</button>
+      </div>
+    </form>
+    <div class="crud-list" id="soalCrudList"></div>
+  </div>
+
+  <div id="admPesertaPanel" hidden>
+    <div class="rank-wrap" style="box-shadow:none">
+      <table class="rt">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Kelas</th>
+            <th>Percobaan</th>
+            <th>Skor</th>
+            <th>Aksi Admin</th>
+          </tr>
+        </thead>
+        <tbody id="adminPesertaBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p class="d">Benar? Baik? Bermanfaat? Baru bagikan.</p>
+<small>Modul interaktif Pendidikan Pancasila tentang menjadi netizen yang cerdas dan beradab.</small>
+</div></footer>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="m-box">
+    <button class="m-close" id="closeModal" aria-label="Tutup">×</button>
+    <h3 id="authTitle" style="font-size:1.7rem;margin-bottom:16px">Akun Mahasiswa / Admin</h3>
+    <div class="m-tabs">
+      <button type="button" id="tabLogin" aria-pressed="true">Login</button>
+      <button type="button" id="tabRegister" aria-pressed="false">Register</button>
+    </div>
+    <form id="authForm">
+      <div class="field" id="fieldNama" hidden>
+        <label for="inNama">Nama Lengkap</label>
+        <input id="inNama" type="text" placeholder="Contoh: Lulu Maritza">
+      </div>
+      <div class="field">
+        <label for="inNim">NIM (atau <code>admin</code>)</label>
+        <input id="inNim" type="text" placeholder="Contoh: 2605181082" required>
+      </div>
+      <div class="field">
+        <label for="inKelas">Kelas (atau <code>ADMIN</code>)</label>
+        <input id="inKelas" type="text" placeholder="Contoh: TRPL 1B" required>
+      </div>
+      <p class="m-err" id="authErr"></p>
+      <button class="btn" type="submit" id="authSubmit">Masuk</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+// Supabase REST config (tanpa trailing /rest/v1 agar tidak dobel)
+const SUPABASE_URL='https://pdhllsbshmgdiaeuvypt.supabase.co';
+const SUPABASE_KEY='sb_publishable_e1YqvujiGeLaoI9ST_FboQ_r8ZLm8Sb';
+const ADMIN_CRED={nim:'admin',kelas:'ADMIN',nama:'Administrator'};
+const K_CUR='pd_cur_supa_v1';
+
+// ticker
+$('#tk').innerHTML=('<span>Hoaks</span><span>Deepfake</span><span>Doxing</span><span>Cyberbullying</span><span>Ujaran kebencian</span><span>Buzzer</span>').repeat(4);
+
+// hero gate
+const gate=$('#gate'),boxes=$$('#gate input'),vd=$('#verdict');
+$('#shareBtn').onclick=e=>{gate.hidden=!gate.hidden;e.target.setAttribute('aria-expanded',!gate.hidden)};
+boxes.forEach(b=>b.onchange=()=>{
+  const n=boxes.filter(x=>x.checked).length;
+  vd.className=n==3?'ok':'';
+  vd.textContent=n==3?'Lolos. Silakan bagikan, sertakan sumbernya.':n==0?'Belum ada jawaban. Coba centang yang benar-benar kamu tahu.':'Belum aman dibagikan. Cek portal resmi kampus dulu.';
+});
+
+// sila
+const ic=[
+'<svg viewBox="0 0 80 80"><polygon points="40,6 49,30 75,31 54,47 62,73 40,58 18,73 26,47 5,31 31,30" fill="currentColor"/></svg>',
+'<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="7"><rect x="6" y="26" width="38" height="28" rx="14"/><rect x="36" y="26" width="38" height="28" rx="14"/></svg>',
+'<svg viewBox="0 0 80 80" fill="currentColor"><rect x="35" y="44" width="10" height="32" rx="3"/><circle cx="40" cy="28" r="20"/><circle cx="20" cy="40" r="13"/><circle cx="60" cy="40" r="13"/></svg>',
+'<svg viewBox="0 0 80 80" fill="currentColor"><path d="M4 12C4 36 18 36 24 30L56 30C62 36 76 36 76 12C70 26 64 22 58 20L22 20C16 22 10 26 4 12Z"/><path d="M24 30L56 30L50 68L40 76L30 68Z"/></svg>',
+'<svg viewBox="0 0 80 80" fill="currentColor"><path d="M38 76V20" stroke="currentColor" stroke-width="5"/><ellipse cx="28" cy="26" rx="7" ry="12" transform="rotate(-25 28 26)"/><ellipse cx="48" cy="26" rx="7" ry="12" transform="rotate(25 48 26)"/><ellipse cx="26" cy="46" rx="7" ry="12" transform="rotate(-25 26 46)"/><ellipse cx="50" cy="46" rx="7" ry="12" transform="rotate(25 50 46)"/><circle cx="38" cy="10" r="7"/></svg>'];
+const sila=[
+['Ketuhanan Yang Maha Esa','Toleransi digital','Media sosial mempertemukan jutaan orang dari latar agama berbeda. Tanpa toleransi, perbedaan keyakinan mudah dipelintir menjadi konflik.','Mengucapkan selamat hari raya dengan tulus, tidak merendahkan simbol agama lain, dan menjaga diskusi keagamaan tetap tenang.','Sebarkan pesan damai dan jangan ikut memanaskan debat SARA di kolom komentar.'],
+['Kemanusiaan yang Adil dan Beradab','Empati dan anti-bullying','Anonimitas membuat orang lupa bahwa ruang digital tetap harus menjunjung martabat manusia.','Menolak cyberbullying, tidak menyebar data pribadi (doxing), dan tidak menghina fisik atau latar belakang orang lain.','Terapkan “think before type”: tulis komentar yang tulus, sopan, dan menghormati perasaan orang lain.'],
+['Persatuan Indonesia','Anti-hoaks dan kebinekaan','Algoritma sering mendorong konten provokatif dan deepfake karena memicu emosi tinggi yang merusak persatuan.','Memverifikasi berita sebelum meneruskannya ke grup chat, dan bangga mengangkat budaya serta produk lokal.','Cek fakta lewat sumber kredibel, dan jadilah penengah yang menyejukkan saat media sosial terbelah.'],
+['Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan','Diskusi sehat dan demokratis','Ruang digital adalah forum publik modern. Demokrasi yang sehat butuh warga yang berargumen dengan data dan nalar jernih.','Menghargai beda pendapat di forum, mengutamakan musyawarah, dan tidak memakai akun bot atau buzzer untuk menyerang opini lain.','Sampaikan kritik berbasis fakta dan solusi, dan dengarkan sudut pandang lain dengan pikiran terbuka.'],
+['Keadilan Sosial bagi Seluruh Rakyat Indonesia','Hak cipta dan akses yang adil','Keadilan digital berarti melindungi hak cipta kreator dari pembajakan dan memastikan karya mereka dihargai.','Mencantumkan kredit saat repost, menolak konten bajakan, dan mendukung karya otentik kreator lokal.','Biasakan menulis kredit sumber (cr: @pembuat) dan hargai proses kreatif di balik setiap karya.']];
+$('#bands').innerHTML=sila.map((s,i)=>`<article class="band c${i+1}${i==0?' open':''}"><button class="bh" aria-expanded="${i==0}"><span class="num">${i+1}</span><span class="bt"><b>${s[0]}</b><em>${s[1]}</em></span>${ic[i]}</button><div class="bp"><div><div class="bi"><div><h4>Kenapa penting</h4><p>${s[2]}</p></div><div><h4>Contoh di media sosial</h4><p>${s[3]}</p></div><div><h4>Yang bisa kamu lakukan</h4><p>${s[4]}</p></div></div></div></div></article>`).join('');
+$$('.bh').forEach(b=>b.onclick=()=>{
+  const band=b.parentElement,was=band.classList.contains('open');
+  $$('.band').forEach(x=>{x.classList.remove('open');x.querySelector('.bh').setAttribute('aria-expanded',false)});
+  if(!was){band.classList.add('open');b.setAttribute('aria-expanded',true)}
+});
+
+// pledge
+$$('.ck').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!='true';
+  b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✓':'';
+  const n=$$('.ck[aria-pressed=true]').length;
+  $('#bar').style.width=n/3*100+'%';
+  $('#stamp').classList.toggle('on',n==3);
+});
+$('#nameIn').oninput=e=>$('#nm').textContent=e.target.value.trim()||'netizen';
+
+// simulasi
+const sc=[
+{t:'Berita viral tanpa sumber',a:'@info_heboh24',bad:'“KATANYA BESOK SERVER KAMPUS DIHAPUS DAN SEMUA NILAI HILANG!! SEBARKAN SEKARANG!!”',good:'“Info resmi: besok ada pemeliharaan server kampus pukul 01.00–03.00 WIB. Data nilai tetap aman.”',
+ bc:[['user_panik','Waduh parah! Langsung forward ke semua grup!!'],['netizen_emosi','Ayo serbu akun adminnya ramai-ramai!']],
+ gc:[['mahasiswa_bijak','Terima kasih infonya, sudah kucek di portal resmi kampus.'],['teman_kelas','Sip, berarti besok pagi sudah normal lagi.']],
+ bi:'Menyebarkan berita tanpa cek fakta memicu kepanikan massal dan memecah belah ruang digital. Ini bertentangan dengan Sila ke-3.',gi:'Memverifikasi sebelum membagikan menjaga ketenangan bersama. Inilah Sila ke-3 dalam praktik.',m:[[92,88,16],[8,14,88]]},
+{t:'Perbedaan keyakinan',a:'@panas_sara',bad:'“Lihat ritual aneh mereka! Ngapain sih beribadah begitu?! [video acara ibadah warga, direkam tanpa izin]”',good:'“Warga lintas agama kerja bakti bersama merawat rumah ibadah menjelang hari raya.”',
+ bc:[['netizen_nyinyir','Setuju, kelompok itu memang bikin resah!'],['akun_provokator','Viralkan biar semua tahu!']],
+ gc:[['warga_rukun','Senang lihat tetangga saling bantu, selamat hari raya ya!'],['mahasiswa_toleran','Ini baru toleransi yang nyata.']],
+ bi:'Merendahkan ibadah orang lain memicu konflik dan memecah belah masyarakat. Ini bertentangan dengan Sila ke-1 dan ke-3.',gi:'Menghormati ibadah dan merayakan kebersamaan lintas keyakinan adalah Sila ke-1 dalam praktik.',m:[[80,86,20],[6,10,90]]},
+{t:'Karya kreator lokal',a:'@ilustrasi_nusantara',bad:'“Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual.”',good:'“Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual.”',
+ bc:[['repost_tanpa_izin','Lumayan nih, kuposting ulang tanpa kredit aja.'],['crop_watermark','Watermark-nya kupotong aja biar kelihatan karya sendiri.']],
+ gc:[['galeri_seni','Izin repost di story dengan tag @ilustrasi_nusantara ya!'],['kolektor_lokal','Detail batiknya rapi banget, karya manusia memang beda rasanya.']],
+ bi:'Mengambil karya tanpa kredit atau izin merugikan hak kreator. Ini bertentangan dengan Sila ke-5.',gi:'Mencantumkan sumber dan menghormati hak cipta adalah keadilan sosial di ekosistem kreatif digital (Sila ke-5).',m:[[60,40,25],[5,8,90]]}];
+const ml=['Informasi keliru menyebar','Tensi emosi','Kepercayaan publik'];
+let cur=0,safe=false;
+$('#tabs').innerHTML=sc.map((s,i)=>`<button aria-pressed="${i==0}">${s.t}</button>`).join('');
+$('#meters').innerHTML=ml.map(l=>`<div class="mt"><div><span>${l}</span><span class="v">0%</span></div><div class="tk"><i></i></div></div>`).join('');
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>{cur=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));draw()});
+$('#sw').onclick=()=>{safe=!safe;$('#sw').setAttribute('aria-pressed',safe);draw()};
+function draw(){
+  const s=sc[cur],m=s.m[+safe];
+  $('#swT').textContent=safe?'Mode Pancasila':'Mode impulsif';
+  $('#swD').textContent=safe?'Saring dulu, hargai sumber, baru merespons.':'Langsung bagikan dan komentar.';
+  $('#au').textContent=s.a;$('#pb').textContent=safe?s.good:s.bad;
+  $('#av').textContent=safe?'✓':'!';$('#av').style.background=safe?'var(--leaf)':'var(--red)';
+  $('#feed').classList.toggle('ok',safe);
+  $('#cms').innerHTML=(safe?s.gc:s.bc).map(c=>`<div class="cm"><b>@${c[0]}:</b> ${c[1]}</div>`).join('');
+  $$('.mt').forEach((e,i)=>{
+    const bad=i<2?!safe:safe;
+    e.querySelector('.v').textContent=m[i]+'%';
+    const f=e.querySelector('i');f.style.width=m[i]+'%';f.style.background=bad?'var(--red)':'var(--sun)';
+    if(i==2&&!safe)f.style.background='var(--red)';
+    if(i==2&&safe)f.style.background='#3DDC97';
+  });
+  $('#insight').textContent=safe?s.gi:s.bi;
+}
+draw();
+
+// ===== SUPABASE REST HELPER =====
+async function sb(path,{method='GET',body,prefer}={}){
+  const cleanPath=path.replace(/^\/+/,'');
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${cleanPath}`,{
+    method,
+    headers:{
+      apikey:SUPABASE_KEY,
+      Authorization:`Bearer ${SUPABASE_KEY}`,
+      'Content-Type':'application/json',
+      ...(prefer?{Prefer:prefer}:{})
+    },
+    body:body?JSON.stringify(body):undefined
+  });
+  const text=await res.text();
+  const data=text?JSON.parse(text):null;
+  if(!res.ok) throw new Error(data?.message||`HTTP ${res.status}`);
+  return data;
+}
+
+let authMode='login';
+let curUser=(()=>{try{return JSON.parse(localStorage.getItem(K_CUR))}catch{return null}})();
+let cacheQuestions=[];
+let cacheUsers=[];
+let cacheAttempts={};
+const isAdmin=()=>curUser&&curUser.role==='admin';
+
+const modal=$('#authModal'),authErr=$('#authErr');
+const openModal=(m='login')=>{setAuthMode(m);modal.classList.add('on');$('#inNim').focus()};
+const closeModal=()=>{modal.classList.remove('on');authErr.textContent=''};
+const setAuthMode=m=>{
+  authMode=m;
+  const reg=m==='register';
+  $('#tabLogin').setAttribute('aria-pressed',!reg);
+  $('#tabRegister').setAttribute('aria-pressed',reg);
+  $('#fieldNama').hidden=!reg;
+  $('#inNama').required=reg;
+  $('#authSubmit').textContent=reg?'Daftar & Masuk':'Masuk';
+  authErr.textContent='';
+};
+
+$('#tabLogin').onclick=()=>setAuthMode('login');
+$('#tabRegister').onclick=()=>setAuthMode('register');
+$('#closeModal').onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal()};
+$('#openAuthBtn').onclick=()=>openModal('login');
+$('#toLoginBtn').onclick=()=>openModal('register');
+
+$('#authForm').onsubmit=async e=>{
+  e.preventDefault();
+  const nama=$('#inNama').value.trim();
+  const nim=$('#inNim').value.trim();
+  const kelas=$('#inKelas').value.trim();
+  authErr.textContent='Memproses...';
+
+  try{
+    if(nim.toLowerCase()===ADMIN_CRED.nim && kelas===ADMIN_CRED.kelas){
+      curUser={nama:ADMIN_CRED.nama,nim:ADMIN_CRED.nim,kelas:ADMIN_CRED.kelas,role:'admin'};
+    } else if(authMode==='register'){
+      if(!nama){authErr.textContent='Nama lengkap wajib diisi.';return}
+      const rows=await sb('mahasiswa_users',{method:'POST',prefer:'return=representation',body:{nama,nim,kelas}});
+      curUser={...rows[0],role:'student'};
+    } else {
+      const q=`nim=eq.${encodeURIComponent(nim)}&kelas=ilike.${encodeURIComponent(kelas)}&select=*`;
+      const rows=await sb(`mahasiswa_users?${q}`);
+      if(!rows.length){authErr.textContent='Akun tidak ditemukan. Periksa NIM/Kelas atau Register.';return}
+      curUser={...rows[0],role:'student'};
+    }
+    localStorage.setItem(K_CUR,JSON.stringify(curUser));
+    $('#authForm').reset();
+    closeModal();
+    await syncAll();
+  }catch(err){
+    authErr.textContent=String(err.message).includes('duplicate')||String(err.message).includes('409')
+      ?'NIM sudah terdaftar. Silakan Login.'
+      :err.message;
+  }
+};
+
+function logout(){
+  curUser=null;
+  localStorage.removeItem(K_CUR);
+  syncAll();
+}
+
+function renderAuth(){
+  const nav=$('#navAuth');
+  $('#navAdminItem').hidden=!isAdmin();
+  $('#admin').hidden=!isAdmin();
+  if(curUser){
+    const tag=isAdmin()?' [ADMIN]':'';
+    nav.innerHTML=`<span class="nav-user">${curUser.nama}${tag}</span><button class="nav-btn out" id="logoutBtn" type="button">Keluar</button>`;
+    $('#logoutBtn').onclick=logout;
+    $('#toGate').hidden=true;
+    $('#toQuiz').hidden=false;
+    $('#toUserInfo').textContent=`${curUser.nama} • ${curUser.nim} • ${curUser.kelas}`;
+    $('#nameIn').value=curUser.nama;
+    $('#nm').textContent=curUser.nama;
+  } else {
+    nav.innerHTML=`<button class="nav-btn" id="openAuthBtn" type="button">Masuk / Daftar</button>`;
+    $('#openAuthBtn').onclick=()=>openModal('login');
+    $('#toGate').hidden=false;
+    $('#toQuiz').hidden=true;
+  }
+}
+
+function renderQuiz(){
+  const qs=cacheQuestions;
+  $('#toQuestionCount').textContent=`${qs.length} soal pilihan ganda`;
+  const prev=curUser?cacheAttempts[curUser.nim]:null;
+  const locked=Boolean(prev)&&!isAdmin();
+
+  $('#toLockBanner').hidden=!locked;
+  $('#submitQuizBtn').disabled=locked||qs.length===0;
+
+  $('#quizForm').innerHTML=qs.map((item,idx)=>`
+    <div class="q-item" data-q="${idx}">
+      <h4>${idx+1}. ${item.pertanyaan}</h4>
+      <div class="q-opts">
+        ${(item.opsi||[]).map((opt,oi)=>`
+          <label class="q-opt">
+            <input type="radio" name="q${idx}" value="${oi}" ${locked?'disabled':''}>
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  $$('#quizForm input[type=radio]').forEach(inp=>{
+    inp.onchange=()=>{
+      const box=inp.closest('.q-opts');
+      box.querySelectorAll('.q-opt').forEach(l=>l.classList.remove('selected'));
+      inp.closest('.q-opt').classList.add('selected');
+    };
+  });
+
+  if(prev&&!isAdmin()){
+    $('#resScore').textContent=`Skor: ${prev.skor} / 100`;
+    $('#resDetail').textContent=`Benar ${prev.benar} dari ${prev.total} soal (percobaan sudah dikunci).`;
+    $('#quizRes').classList.add('on');
+  } else {
+    $('#quizRes').classList.remove('on');
+  }
+  $('#quizErr').textContent='';
+}
+
+$('#submitQuizBtn').onclick=async()=>{
+  if(!curUser){openModal('login');return}
+  const qs=cacheQuestions;
+  if(!qs.length){$('#quizErr').textContent='Belum ada soal try out.';return}
+  if(cacheAttempts[curUser.nim]&&!isAdmin()){
+    $('#quizErr').textContent='Kamu sudah mengikuti try out dan tidak bisa mengulang.';return;
+  }
+
+  let unanswered=0,benar=0;
+  qs.forEach((_,idx)=>{if(!$(`input[name="q${idx}"]:checked`))unanswered++});
+  if(unanswered>0){$('#quizErr').textContent=`Masih ada ${unanswered} soal yang belum dijawab.`;return}
+  $('#quizErr').textContent='';
+
+  qs.forEach((item,idx)=>{
+    const labels=$(`.q-item[data-q="${idx}"]`).querySelectorAll('.q-opt');
+    labels.forEach(l=>l.classList.remove('selected','correct','wrong'));
+    const picked=Number($(`input[name="q${idx}"]:checked`).value);
+    if(picked===item.kunci){benar++;labels[picked].classList.add('correct')}
+    else{labels[picked].classList.add('wrong');labels[item.kunci].classList.add('correct')}
+  });
+
+  const skor=Math.round((benar/qs.length)*100);
+  try{
+    if(!isAdmin()){
+      await sb('tryout_attempts',{method:'POST',prefer:'return=representation',body:{nim:curUser.nim,skor,benar,total:qs.length}});
+      cacheAttempts[curUser.nim]={nim:curUser.nim,skor,benar,total:qs.length};
+    }
+    renderRanking();
+    const list=buildRankList();
+    const rank=list.findIndex(x=>x.nim===curUser.nim)+1;
+    $('#resScore').textContent=`Skor: ${skor} / 100`;
+    $('#resDetail').textContent=`Benar ${benar} dari ${qs.length} soal.${isAdmin()?' (Mode Admin: tidak mengunci percobaan)':` Peringkat: #${rank||'-'} dari ${list.length}. Percobaan kini terkunci.`}`;
+    $('#quizRes').classList.add('on');
+    renderQuiz();
+  }catch(err){
+    $('#quizErr').textContent=err.message;
+  }
+};
+
+function buildRankList(){
+  const map=Object.fromEntries(cacheUsers.map(u=>[u.nim,u]));
+  return Object.values(cacheAttempts)
+    .filter(a=>map[a.nim])
+    .map(a=>({...map[a.nim],...a}))
+    .sort((a,b)=>b.skor-a.skor||String(a.submitted_at||'').localeCompare(String(b.submitted_at||'')));
+}
+
+function renderRanking(){
+  const list=buildRankList();
+  $('#rankSummary').textContent=`Total peserta sudah try out: ${list.length} mahasiswa`;
+  $('#rankBody').innerHTML=list.length?list.map((s,i)=>{
+    const r=i+1;
+    const isMe=curUser&&s.nim.toLowerCase()===curUser.nim.toLowerCase();
+    return `<tr class="${r<=3?'r'+r:''} ${isMe?'me':''}">
+      <td><span class="badge">${r}</span></td>
+      <td>${s.nama}${isMe?' (Kamu)':''}</td>
+      <td>${s.nim}</td>
+      <td>${s.kelas}</td>
+      <td><span class="pill-muted">Selesai (Terkunci)</span></td>
+      <td><span class="pill-score">${s.skor}</span></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="6">Belum ada mahasiswa yang menyelesaikan try out.</td></tr>';
+}
+
+// ===== ADMIN CRUD =====
+$('#admTabSoal').onclick=()=>{
+  $('#admTabSoal').setAttribute('aria-pressed',true);
+  $('#admTabPeserta').setAttribute('aria-pressed',false);
+  $('#admSoalPanel').hidden=false;
+  $('#admPesertaPanel').hidden=true;
+};
+$('#admTabPeserta').onclick=()=>{
+  $('#admTabSoal').setAttribute('aria-pressed',false);
+  $('#admTabPeserta').setAttribute('aria-pressed',true);
+  $('#admSoalPanel').hidden=true;
+  $('#admPesertaPanel').hidden=false;
+  renderAdminPeserta();
+};
+
+function resetSoalForm(){
+  $('#soalForm').reset();
+  $('#editSoalId').value='';
+  $('#saveSoalBtn').textContent='Tambah Soal';
+  $('#cancelEditSoalBtn').hidden=true;
+}
+$('#cancelEditSoalBtn').onclick=resetSoalForm;
+
+$('#soalForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!isAdmin())return;
+  const editId=$('#editSoalId').value;
+  const payload={
+    pertanyaan:$('#inPertanyaan').value.trim(),
+    opsi:[$('#opt0').value.trim(),$('#opt1').value.trim(),$('#opt2').value.trim(),$('#opt3').value.trim()],
+    kunci:Number($('#inJawaban').value),
+    urutan:cacheQuestions.length+1
+  };
+  if(editId){
+    await sb(`tryout_questions?id=eq.${editId}`,{method:'PATCH',prefer:'return=representation',body:payload});
+  } else {
+    await sb('tryout_questions',{method:'POST',prefer:'return=representation',body:payload});
+  }
+  resetSoalForm();
+  await loadRemoteData();
+};
+
+function renderAdminSoal(){
+  const labels=['A','B','C','D'];
+  $('#soalCrudList').innerHTML=cacheQuestions.map((item,i)=>`
+    <div class="q-crud-row">
+      <div>
+        <strong>${i+1}. ${item.pertanyaan}</strong>
+        <small>Pilihan: ${(item.opsi||[]).map((o,oi)=>`${labels[oi]}. ${o}`).join(' | ')} — <b>Kunci: ${labels[item.kunci]}</b></small>
+      </div>
+      <div class="act-grp">
+        <button class="nav-btn" type="button" onclick="editSoal(${item.id})">Edit</button>
+        <button class="nav-btn danger" type="button" onclick="hapusSoal(${item.id})">Hapus</button>
+      </div>
+    </div>
+  `).join('')||'<p>Belum ada soal.</p>';
+}
+
+window.editSoal=id=>{
+  const item=cacheQuestions.find(x=>x.id===id);
+  if(!item)return;
+  $('#editSoalId').value=item.id;
+  $('#inPertanyaan').value=item.pertanyaan;
+  (item.opsi||[]).forEach((o,i)=>$(`#opt${i}`).value=o);
+  $('#inJawaban').value=item.kunci;
+  $('#saveSoalBtn').textContent='Simpan Perubahan';
+  $('#cancelEditSoalBtn').hidden=false;
+  $('#soalForm').scrollIntoView({behavior:'smooth',block:'center'});
+};
+
+window.hapusSoal=async id=>{
+  if(!isAdmin())return;
+  await sb(`tryout_questions?id=eq.${id}`,{method:'DELETE'});
+  await loadRemoteData();
+};
+
+function renderAdminPeserta(){
+  $('#adminPesertaBody').innerHTML=cacheUsers.map(u=>{
+    const att=cacheAttempts[u.nim];
+    return `<tr>
+      <td>${u.nama}</td>
+      <td>${u.nim}</td>
+      <td>${u.kelas}</td>
+      <td>${att?'1x (Terkunci)':'Belum'}</td>
+      <td>${att?`<span class="pill-score">${att.skor}</span>`:'-'}</td>
+      <td class="act-grp">
+        ${att?`<button class="nav-btn ok" type="button" onclick="editSkorMhs('${u.nim}')">Edit Skor</button><button class="nav-btn" type="button" onclick="resetPercobaanMhs('${u.nim}')">Reset Try Out</button>`:''}
+        <button class="nav-btn danger" type="button" onclick="hapusMhs('${u.nim}')">Hapus Akun</button>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6">Belum ada akun mahasiswa.</td></tr>';
+}
+
+window.editSkorMhs=async nim=>{
+  if(!isAdmin())return;
+  const cur=cacheAttempts[nim]?.skor??0;
+  const val=prompt('Masukkan skor baru (0-100):',cur);
+  if(val===null)return;
+  const skor=Math.max(0,Math.min(100,Number(val)||0));
+  await sb(`tryout_attempts?nim=eq.${encodeURIComponent(nim)}`,{method:'PATCH',body:{skor}});
+  await loadRemoteData();
+};
+
+window.resetPercobaanMhs=async nim=>{
+  if(!isAdmin())return;
+  await sb(`tryout_attempts?nim=eq.${encodeURIComponent(nim)}`,{method:'DELETE'});
+  await loadRemoteData();
+};
+
+window.hapusMhs=async nim=>{
+  if(!isAdmin())return;
+  if(!confirm(`Hapus akun NIM ${nim} beserta hasilnya?`))return;
+  await sb(`mahasiswa_users?nim=eq.${encodeURIComponent(nim)}`,{method:'DELETE'});
+  await loadRemoteData();
+};
+
+async function loadRemoteData(){
+  try{
+    const [qs,users,atts]=await Promise.all([
+      sb('tryout_questions?select=*&order=urutan.asc,id.asc'),
+      sb('mahasiswa_users?select=*&order=created_at.desc'),
+      sb('tryout_attempts?select=*&order=skor.desc,submitted_at.asc')
+    ]);
+    cacheQuestions=qs||[];
+    cacheUsers=users||[];
+    cacheAttempts=Object.fromEntries((atts||[]).map(a=>[a.nim,a]));
+  }catch(err){
+    $('#rankSummary').textContent=`Gagal memuat Supabase: ${err.message}`;
+  }
+  renderQuiz();
+  renderRanking();
+  if(isAdmin()){renderAdminSoal();renderAdminPeserta()}
+}
+
+async function syncAll(){
+  renderAuth();
+  await loadRemoteData();
+}
+syncAll();
+</script>
+</body>
+</html>
