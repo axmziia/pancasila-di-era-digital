@@ -233,7 +233,7 @@ footer small{max-width:22rem;opacity:.9}
   <li><a href="#janji">Janji netizen</a></li>
   <li><a href="#sim">Simulasi</a></li>
   <li><a href="#kamus">Kamus</a></li>
-  <li><a href="#tryout">kuis</a></li>
+  <li><a href="#tryout">Kuis</a></li>
   <li><a href="#ranking">Ranking</a></li>
   <li id="navAdminItem" hidden><a href="#admin">Admin CRUD</a></li>
 </ul>
@@ -313,7 +313,7 @@ footer small{max-width:22rem;opacity:.9}
 </div></section>
 
 <section id="tryout"><div class="wrap">
-<div class="sh"><h2>kuis etika digital</h2><p>Setiap mahasiswa hanya memiliki <strong>1 kali kesempatan</strong> mengerjakan kuis. Jika ingin membuka ulang, admin harus me-reset percobaan.</p></div>
+<div class="sh"><h2>Kuis etika digital</h2><p>Setiap mahasiswa hanya memiliki <strong>1 kali kesempatan</strong> mengerjakan kuis. Jika ingin membuka ulang, admin harus me-reset percobaan.</p></div>
 <div class="card">
   <div id="toGate" class="gate-box">
     <h3>Belum masuk akun mahasiswa</h3>
@@ -838,7 +838,7 @@ function renderAdminPeserta(){
       <td>${att?'1x (Terkunci)':'Belum'}</td>
       <td>${att?`<span class="pill-score">${att.skor}</span>`:'-'}</td>
       <td class="act-grp">
-        ${att?`<button class="nav-btn ok" type="button" onclick="editSkorMhs('${u.nim}')">Edit Skor</button><button class="nav-btn" type="button" onclick="resetPercobaanMhs('${u.nim}')">Reset kuis</button>`:''}
+        ${att?`<button class="nav-btn ok" type="button" onclick="editSkorMhs('${u.nim}')">Edit Skor</button><button class="nav-btn" type="button" onclick="resetPercobaanMhs('${u.nim}')">Reset Kuis</button>`:''}
         <button class="nav-btn danger" type="button" onclick="hapusMhs('${u.nim}')">Hapus Akun</button>
       </td>
     </tr>`;
@@ -875,7 +875,13 @@ async function loadRemoteData(){
       sb('mahasiswa_users?select=*&order=created_at.desc'),
       sb('tryout_attempts?select=*&order=skor.desc,submitted_at.asc')
     ]);
-    cacheQuestions=qs||[];
+    const seen=new Set();
+    cacheQuestions=(qs||[]).filter(item=>{
+      const key=String(item.pertanyaan||'').trim().toLowerCase();
+      if(!key||seen.has(key))return false;
+      seen.add(key);
+      return true;
+    });
     cacheUsers=users||[];
     cacheAttempts=Object.fromEntries((atts||[]).map(a=>[a.nim,a]));
   }catch(err){
