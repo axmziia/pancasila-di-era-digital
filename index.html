@@ -205,21 +205,29 @@ table.rt{width:100%;border-collapse:collapse;min-width:620px}
 .field input,.field select{width:100%;padding:11px 14px;border:2.5px solid var(--navy);border-radius:12px;font:inherit;background:#fff}
 .m-err{color:var(--red);font-size:.9rem;font-weight:600;min-height:1.2em;margin:6px 0 12px}
 .m-box .btn{width:100%;text-align:center}
+  
   /* developer profile */
 #dev{background:var(--w);border-top:3px solid var(--navy)}
 .dev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
 .dev-card{background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:32px;box-shadow:8px 8px 0 var(--navy);display:flex;gap:24px;align-items:flex-start;transition:transform .15s,box-shadow .15s}
 .dev-card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--red)}
-.dev-avatar{flex:none;width:88px;height:88px;border-radius:50%;border:3px solid var(--navy);background:var(--sun);color:var(--navy);display:grid;place-items:center;font:800 2rem 'Bricolage Grotesque';overflow:hidden}
+.dev-avatar{flex:none;width:96px;height:96px;border-radius:50%;border:3px solid var(--navy);background:var(--sun);color:var(--navy);display:grid;place-items:center;font:800 2rem 'Bricolage Grotesque';overflow:hidden;padding:0}
 .dev-avatar.alt{background:var(--sky);color:#fff}
-.dev-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.dev-info h3{font-size:1.55rem;margin-bottom:4px}
+.dev-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.dev-info{min-width:0;flex:1}
+.dev-info h3{font-size:1.5rem;margin-bottom:6px;line-height:1.15}
 .dev-role{display:inline-block;padding:4px 12px;border:2px solid var(--navy);border-radius:999px;background:var(--mist);font-size:.82rem;font-weight:700;margin-bottom:10px}
-.dev-meta{font-size:.92rem;font-weight:600;opacity:.8;margin-bottom:8px}
+.dev-meta{font-size:.92rem;font-weight:600;opacity:.82;margin-bottom:8px}
 .dev-bio{font-size:.96rem;margin-bottom:14px}
 .dev-links{display:flex;flex-wrap:wrap;gap:8px}
 .dev-links a{padding:6px 14px;border:2.5px solid var(--navy);border-radius:999px;font-size:.84rem;font-weight:700;text-decoration:none;background:var(--w);transition:background .15s}
 .dev-links a:hover{background:var(--sun)}
+
+.dev-lightbox{position:fixed;inset:0;z-index:60;background:rgba(16,27,79,.78);display:none;align-items:center;justify-content:center;padding:20px}
+.dev-lightbox.on{display:flex}
+.dev-lb-box{background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:20px;max-width:440px;width:100%;box-shadow:10px 10px 0 var(--sun);position:relative;text-align:center}
+.dev-lb-box img{width:100%;max-height:65vh;object-fit:cover;border-radius:16px;border:3px solid var(--navy);display:block;margin-bottom:12px}
+.dev-lb-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:2.5px solid var(--navy);border-radius:50%;background:var(--sun);font-weight:800}
 
 @media(max-width:860px){
   .dev-grid{grid-template-columns:1fr}
@@ -442,39 +450,54 @@ footer small{max-width:22rem;opacity:.9}
 </div></section>
 
   <section id="dev"><div class="wrap">
-<div class="sh"><h2>Tim developer</h2><p>Dua mahasiswa di balik perancangan, konten, dan kode modul interaktif Pancasila di Era Digital.</p></div>
+<div class="sh">
+  <h2>Tim developer</h2>
+  <p>Dua mahasiswa TRPL 1B di balik perancangan antarmuka, logika interaktif, dan integrasi data modul Pancasila di Era Digital.</p>
+</div>
 <div class="dev-grid">
 
   <article class="dev-card">
-    <div class="dev-avatar">D1</div>
+    <button type="button" class="dev-avatar" data-preview="WhatsApp Image 2026-12-28 at 00.33.07.webp" data-caption="Lulu Maritza Hikmah Panggabean" aria-label="Lihat foto Lulu Maritza Hikmah Panggabean">
+      <img src="WhatsApp Image 2026-12-28 at 00.33.07.webp" alt="Foto Lulu Maritza Hikmah Panggabean" onerror="this.parentElement.textContent='LM'">
+    </button>
     <div class="dev-info">
-      <h3>Nama Developer 1</h3>
-      <span class="dev-role">Frontend & UI/UX</span>
-      <p class="dev-meta">NIM: 0000000001 • Kelas TRPL 1B</p>
-      <p class="dev-bio">Merancang antarmuka interaktif, animasi lima sila, dan tata letak responsif agar nyaman diakses dari layar ponsel maupun laptop.</p>
+      <h3>Lulu Maritza Hikmah Panggabean</h3>
+      <span class="dev-role">Frontend &amp; UI/UX</span>
+      <p class="dev-meta">NIM: 2605181082 &bull; Kelas TRPL 1B</p>
+      <p class="dev-bio">Merancang antarmuka interaktif, animasi lima sila, simulasi lini masa, dan tata letak responsif agar nyaman diakses dari ponsel maupun laptop.</p>
       <div class="dev-links">
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/axmziia" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.instagram.com/luoeu_" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </article>
 
   <article class="dev-card">
-    <div class="dev-avatar alt">D2</div>
+    <button type="button" class="dev-avatar alt" data-preview="IMG_4329.webp" data-caption="Thufaila (Developer 2)" aria-label="Lihat foto Developer 2">
+      <img src="IMG_4329.webp" alt="Foto Developer 2" onerror="this.parentElement.textContent='D2'">
+    </button>
     <div class="dev-info">
-      <h3>Nama Developer 2</h3>
-      <span class="dev-role">Backend & Database</span>
-      <p class="dev-meta">NIM: 0000000002 • Kelas TRPL 1B</p>
-      <p class="dev-bio">Mengelola integrasi Supabase, sistem autentikasi mahasiswa, kuis satu kali percobaan, papan ranking, dan panel Admin CRUD.</p>
+      <h3>Thufaila</h3>
+      <span class="dev-role">Backend &amp; Database</span>
+      <p class="dev-meta">NIM: - &bull; Kelas TRPL 1B</p>
+      <p class="dev-bio">Mengelola integrasi Supabase, sistem autentikasi peserta, kuis satu kali percobaan, papan ranking, dan panel Admin CRUD.</p>
       <div class="dev-links">
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/ailats?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.instagram.com/thufaila.ts?evlk=MWtyZmM1M2ExYWRmNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </article>
 
 </div>
 </div></section>
+
+<div class="dev-lightbox" id="devLightbox" role="dialog" aria-modal="true" aria-labelledby="devLbCaption">
+  <div class="dev-lb-box">
+    <button type="button" class="dev-lb-close" id="devLbClose" aria-label="Tutup pratinjau foto">&times;</button>
+    <img id="devLbImg" src="" alt="">
+    <p id="devLbCaption" style="font-weight:700"></p>
+  </div>
+</div>
 
 <footer><div class="wrap">
 <p class="d">Benar? Baik? Bermanfaat? Baru bagikan.</p>
@@ -953,6 +976,30 @@ async function syncAll(){
   await loadRemoteData();
 }
 syncAll();
+
+  const devLb = document.getElementById('devLightbox');
+const devLbImg = document.getElementById('devLbImg');
+const devLbCap = document.getElementById('devLbCaption');
+const devLbClose = document.getElementById('devLbClose');
+
+document.querySelectorAll('.dev-avatar[data-preview]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const img = btn.querySelector('img');
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+    devLbImg.src = btn.dataset.preview;
+    devLbImg.alt = `Foto ${btn.dataset.caption}`;
+    devLbCap.textContent = btn.dataset.caption;
+    devLb.classList.add('on');
+  });
+});
+
+function closeDevLb() {
+  devLb.classList.remove('on');
+  devLbImg.src = '';
+}
+devLbClose.addEventListener('click', closeDevLb);
+devLb.addEventListener('click', e => { if (e.target === devLb) closeDevLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && devLb.classList.contains('on')) closeDevLb(); });
 </script>
 </body>
 </html>
