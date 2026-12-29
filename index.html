@@ -998,6 +998,120 @@ function closeDevLb() {
 devLbClose.addEventListener('click', closeDevLb);
 devLb.addEventListener('click', e => { if (e.target === devLb) closeDevLb(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && devLb.classList.contains('on')) closeDevLb(); });
+  (()=>{
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const root=document.documentElement,D='[data-theme=dark]';
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+${D}{--navy:#E8ECFF;--w:#151B36;--mist:#222B4D;color-scheme:dark}
+${D} :is(.tick,#sim,#admin,.c4,.rt th){background:#080C1D;color:#fff}
+${D} .hero,${D} #tryout{background:#0F1533}
+${D} :is(.nav-btn:not(.out,.danger,.ok),.ck[aria-pressed=true],.q-opt.selected,.rt tr.me,#kamus .row:hover,.tabs button[aria-pressed=true],.admin-tabs button[aria-pressed=true],.m-tabs button[aria-pressed=true],.r1 .badge,.r2 .badge,.r3 .badge,.dev-avatar:not(.alt),.dev-links a:hover,.dev-lb-close,.c1){color:#101B4F}
+${D} .ck[aria-pressed=true] b{color:#fff;background:#101B4F}
+input:not([type=radio],[type=checkbox],[type=range]),select,textarea{background:var(--w);color:var(--navy)}
+#prog{position:fixed;top:0;left:0;height:5px;background:var(--red);z-index:40}
+.tool{width:38px;height:38px;border:2.5px solid var(--navy);border-radius:50%;background:var(--w);font-weight:800;flex:none}
+#top{position:fixed;right:18px;bottom:18px;z-index:30}
+#menu{display:none}
+.x{border-top:3px solid var(--navy)}
+.x textarea{width:100%;min-height:120px;padding:14px;border:3px solid var(--navy);border-radius:14px;font:inherit;margin-bottom:14px}
+.row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.x input[type=range]{width:100%;margin-bottom:14px;accent-color:var(--red)}
+#radar{width:100%;max-width:380px;justify-self:center;fill:currentColor;font-size:12px}
+.x details{border-bottom:3px solid var(--navy);padding:16px 0}
+.x summary{font-weight:600;cursor:pointer}
+#cari{padding:9px 14px;border:2.5px solid var(--navy);border-radius:99px;font:inherit}
+@media(max-width:1020px){#menu{display:block}nav ul.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--w);padding:18px;border-bottom:3px solid var(--navy)}}
+@media(max-width:700px){.two{grid-template-columns:1fr}.nav-user{display:none}.logo{font-size:.95rem}nav .wrap{gap:8px;padding:0 12px}}
+</style>`);
+
+const sec=(id,h,p,isi)=>`<section class="x" id="${id}"><div class="wrap"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="card">${isi}</div></div></section>`;
+q('#tryout').insertAdjacentHTML('beforebegin',
+sec('cek','Cek pesan mencurigakan','Tempel pesan dari grup. Alat ini hanya mengenali ciri tulisan yang patut dicurigai, bukan memastikan benar atau salahnya.',
+`<textarea id="pesan" aria-label="Pesan yang diperiksa" placeholder="Tempel pesan di sini"></textarea><button class="btn" id="periksa">Periksa pesan</button><div id="hasil" class="row2" aria-live="polite"></div>`)+
+sec('game','Sebar atau tahan?','Delapan situasi. Kumpulkan jawaban benar beruntun.',
+`<p id="skorG"></p><h3 id="soalG" style="margin:14px 0"></h3><div class="row2"><button class="btn" data-j="1">Sebar</button><button class="btn o" data-j="0">Tahan</button></div><p id="infoG" class="row2" aria-live="polite"></p>`)+
+sec('refleksi','Cermin lima sila','Geser sesuai kebiasaanmu: 1 berarti jarang, 5 berarti selalu.',
+`<div class="two"><div id="geser"></div><svg id="radar" viewBox="0 0 300 280" role="img" aria-label="Grafik radar lima sila"></svg></div><p id="saran" class="row2"></p>`)+
+sec('faq','Pertanyaan yang sering muncul','Buka pertanyaan untuk melihat jawabannya.',
+[['Bagaimana mengecek sebuah berita?','Cari sumber aslinya, lihat tanggalnya, bandingkan dengan media tepercaya, atau cek di turnbackhoax.id.'],['Apa itu deepfake?','Gambar, video, atau suara buatan AI yang meniru orang sungguhan.'],['Apa yang dilakukan jika dirundung daring?','Simpan bukti, blokir dan laporkan akunnya, lalu ceritakan kepada orang yang kamu percaya.'],['Apa itu doxing?','Menyebarkan data pribadi seseorang tanpa izin.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')));
+
+// navigasi, tema, ukuran huruf
+const ul=q('nav ul');
+ul.insertAdjacentHTML('afterbegin','<li><a href="#cek">Latihan</a></li>');
+q('#navAuth').insertAdjacentHTML('beforebegin','<button class="tool" id="tema" aria-label="Ganti mode gelap">◐</button><button class="tool" id="huruf" aria-label="Perbesar huruf">A+</button><button class="tool" id="menu" aria-label="Buka menu">☰</button>');
+document.body.insertAdjacentHTML('beforeend','<div id="prog"></div><button class="tool" id="top" aria-label="Kembali ke atas">↑</button>');
+const tema=t=>{root.dataset.theme=t;set('pd_tema',t)};
+tema(get('pd_tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+q('#tema').onclick=()=>tema(root.dataset.theme=='dark'?'light':'dark');
+let z=0;q('#huruf').onclick=()=>{z=(z+1)%3;root.style.fontSize=[100,112,125][z]+'%'};
+q('#menu').onclick=()=>ul.classList.toggle('open');
+ul.onclick=()=>ul.classList.remove('open');
+q('#top').onclick=()=>scrollTo({top:0});
+addEventListener('scroll',()=>q('#prog').style.width=scrollY/(root.scrollHeight-innerHeight)*100+'%');
+
+// cek pesan
+q('#periksa').onclick=()=>{
+  const t=q('#pesan').value.trim();
+  if(!t){q('#hasil').textContent='Tempel dulu pesannya.';return}
+  const f=[[/sebarkan|viralkan|bagikan|forward/i,'mendesak untuk disebarkan'],[/!{2,}/,'tanda seru berlebihan'],[/[A-Z]{5,}/,'huruf kapital berlebihan'],[/katanya|info dari grup|konon/i,'sumber tidak jelas'],[/hadiah|gratis|menang|transfer|klik/i,'iming-iming atau ajakan bertindak']].filter(x=>x[0].test(t)).map(x=>x[1]);
+  q('#hasil').textContent=f.length?`Ditemukan ${f.length} ciri: ${f.join(', ')}. Tahan dan cek sumbernya.`:'Tidak ada ciri umum yang terdeteksi. Ini belum berarti pesannya benar.';
+};
+
+// game
+const G=[['Pesan berantai tanpa sumber menyuruhmu segera meneruskan.',0,'Desakan tanpa sumber adalah tanda bahaya.'],['Pengumuman libur dari situs resmi kampus, tanggalnya sesuai.',1,'Sumber resmi dan masih berlaku.'],['Foto KTP seseorang yang sedang viral.',0,'Itu data pribadi.'],['Karya teman, dengan izin dan kredit.',1,'Haknya dihargai.'],['Video tokoh berkata aneh, gerak bibirnya janggal.',0,'Bisa jadi deepfake.'],['Info donor darah dari akun resmi PMI, masih berlaku.',1,'Bermanfaat dan jelas sumbernya.'],['Meme yang mengejek fisik teman sekelas.',0,'Itu perundungan.'],['Tautan film bajakan gratis.',0,'Merugikan kreator.']];
+let i=0,benar=0,beruntun=0;
+const soal=()=>{q('#soalG').textContent=i<G.length?G[i][0]:`Selesai. Benar ${benar} dari ${G.length}.`;q('#skorG').textContent=`Beruntun: ${beruntun}`;all('#game [data-j]').forEach(b=>b.textContent=i<G.length?(b.dataset.j==1?'Sebar':'Tahan'):'Main lagi')};
+all('#game [data-j]').forEach(b=>b.onclick=()=>{
+  if(i>=G.length){i=benar=beruntun=0;q('#infoG').textContent='';return soal()}
+  const ok=+b.dataset.j===G[i][1];benar+=ok;beruntun=ok?beruntun+1:0;
+  q('#infoG').textContent=(ok?'Tepat. ':'Kurang tepat. ')+G[i][2];i++;soal();
+});
+soal();
+
+// radar
+const S=['Toleransi','Empati','Persatuan','Musyawarah','Keadilan'];
+q('#geser').innerHTML=S.map((s,n)=>`<label>Sila ${n+1}: ${s}<input type="range" min="1" max="5" value="3"></label>`).join('');
+const titik=(n,r)=>{const a=n*1.2566-1.5708;return[150+r*Math.cos(a),145+r*Math.sin(a)]};
+const gambar=()=>{
+  const v=all('#geser input').map(x=>+x.value),poli=f=>S.map((_,n)=>titik(n,f(n))).join(' ');
+  q('#radar').innerHTML=[20,40,60,80,100].map(r=>`<polygon points="${poli(()=>r)}" fill="none" stroke="currentColor" opacity=".25"/>`).join('')+`<polygon points="${poli(n=>v[n]*20)}" fill="#E4202D" fill-opacity=".45" stroke="#E4202D" stroke-width="3"/>`+S.map((s,n)=>{const[x,y]=titik(n,122);return`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`}).join('');
+  q('#saran').textContent=`Kebiasaan yang bisa kamu latih lebih dulu: ${S[v.indexOf(Math.min(...v))]}.`;
+};
+q('#geser').oninput=gambar;gambar();
+
+// sertifikat janji
+q('#stamp').insertAdjacentHTML('beforeend',' <button class="btn sm" id="unduh">Unduh sertifikat</button>');
+const simpan=(url,nama)=>{const a=document.createElement('a');a.href=url;a.download=nama;a.click()};
+q('#unduh').onclick=()=>{
+  const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');
+  x.fillStyle='#FFC72C';x.fillRect(0,0,1200,800);x.fillStyle='#fff';x.fillRect(40,40,1120,720);
+  x.textAlign='center';x.fillStyle='#101B4F';x.font='bold 54px sans-serif';x.fillText('Janji Netizen Pancasila',600,220);
+  x.fillStyle='#E4202D';x.font='bold 64px sans-serif';x.fillText(q('#nm').textContent,600,390,1000);
+  x.fillStyle='#101B4F';x.font='30px sans-serif';x.fillText('Aku menjaga ruang digital Indonesia tetap jujur dan beradab.',600,520);
+  x.fillText(new Date().toLocaleDateString('id-ID',{dateStyle:'long'}),600,660);
+  simpan(c.toDataURL(),'janji-netizen.png');
+};
+
+// ranking: cari dan unduh CSV
+q('.rank-tools').insertAdjacentHTML('beforeend','<input id="cari" placeholder="Cari nama, NIM, kelas" aria-label="Cari peserta"><button class="nav-btn" id="csv">Unduh CSV</button>');
+const saring=()=>{const k=q('#cari').value.toLowerCase();all('#rankBody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(k))};
+q('#cari').oninput=saring;new MutationObserver(saring).observe(q('#rankBody'),{childList:true});
+q('#csv').onclick=()=>{
+  const sel=v=>`"${String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;
+  const rows=[['Rank','Nama','NIM','Kelas','Skor'],...buildRankList().map((s,n)=>[n+1,s.nama,s.nim,s.kelas,s.skor])];
+  simpan('data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+rows.map(r=>r.map(sel).join(',')).join('\n')),'ranking.csv');
+};
+
+// progres kuis
+q('#quizForm').insertAdjacentHTML('beforebegin','<p id="terjawab" class="lock-note"></p>');
+const hitung=()=>q('#terjawab').textContent=`Terjawab ${all('#quizForm input:checked').length} dari ${all('#quizForm .q-item').length} soal`;
+q('#quizForm').addEventListener('change',hitung);
+new MutationObserver(hitung).observe(q('#quizForm'),{childList:true});hitung();
+})();
 </script>
 </body>
 </html>
