@@ -998,7 +998,7 @@ function closeDevLb() {
 devLbClose.addEventListener('click', closeDevLb);
 devLb.addEventListener('click', e => { if (e.target === devLb) closeDevLb(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && devLb.classList.contains('on')) closeDevLb(); });
-  (()=>{
+(()=>{
 const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -1015,6 +1015,14 @@ input:not([type=radio],[type=checkbox],[type=range]),select,textarea{background:
 .tool{width:38px;height:38px;border:2.5px solid var(--navy);border-radius:50%;background:var(--w);font-weight:800;flex:none}
 #top{position:fixed;right:18px;bottom:18px;z-index:30}
 #menu{display:none}
+nav .wrap{height:auto;min-height:64px;padding-block:8px;padding-inline:clamp(12px,3vw,24px);gap:clamp(8px,1.5vw,16px)}
+nav ul{display:flex;gap:clamp(10px,1.4vw,20px)}
+nav.ringkas ul{display:none}
+nav.ringkas #menu{display:block}
+nav.ringkas #navAuth{margin-left:0}
+nav.ringkas .logo{margin-right:auto}
+nav.ringkas ul.open{display:flex;position:absolute;top:100%;left:0;right:0;max-height:70vh;overflow-y:auto;flex-direction:column;align-items:stretch;background:var(--w);padding:12px 20px;border-bottom:3px solid var(--navy)}
+nav.ringkas ul a{display:block;padding:10px 0}
 .x{border-top:3px solid var(--navy)}
 .x textarea{width:100%;min-height:120px;padding:14px;border:3px solid var(--navy);border-radius:14px;font:inherit;margin-bottom:14px}
 .row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
@@ -1024,8 +1032,8 @@ input:not([type=radio],[type=checkbox],[type=range]),select,textarea{background:
 .x details{border-bottom:3px solid var(--navy);padding:16px 0}
 .x summary{font-weight:600;cursor:pointer}
 #cari{padding:9px 14px;border:2.5px solid var(--navy);border-radius:99px;font:inherit}
-@media(max-width:1020px){#menu{display:block}nav ul.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--w);padding:18px;border-bottom:3px solid var(--navy)}}
-@media(max-width:700px){.two{grid-template-columns:1fr}.nav-user{display:none}.logo{font-size:.95rem}nav .wrap{gap:8px;padding:0 12px}}
+@media(max-width:700px){.two{grid-template-columns:1fr}.nav-user{display:none}.logo{font-size:.95rem}}
+@media(max-width:420px){.logo{font-size:0}.nav-btn{padding:6px 10px;font-size:.8rem}}
 </style>`);
 
 const sec=(id,h,p,isi)=>`<section class="x" id="${id}"><div class="wrap"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="card">${isi}</div></div></section>`;
@@ -1042,14 +1050,22 @@ sec('faq','Pertanyaan yang sering muncul','Buka pertanyaan untuk melihat jawaban
 // navigasi, tema, ukuran huruf
 const ul=q('nav ul');
 ul.insertAdjacentHTML('afterbegin','<li><a href="#cek">Latihan</a></li>');
-q('#navAuth').insertAdjacentHTML('beforebegin','<button class="tool" id="tema" aria-label="Ganti mode gelap">◐</button><button class="tool" id="huruf" aria-label="Perbesar huruf">A+</button><button class="tool" id="menu" aria-label="Buka menu">☰</button>');
+q('#navAuth').insertAdjacentHTML('beforebegin','<button class="tool" id="tema" aria-label="Ganti mode gelap">◐</button><button class="tool" id="menu" aria-label="Buka menu">☰</button>');
 document.body.insertAdjacentHTML('beforeend','<div id="prog"></div><button class="tool" id="top" aria-label="Kembali ke atas">↑</button>');
 const tema=t=>{root.dataset.theme=t;set('pd_tema',t)};
 tema(get('pd_tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 q('#tema').onclick=()=>tema(root.dataset.theme=='dark'?'light':'dark');
-let z=0;q('#huruf').onclick=()=>{z=(z+1)%3;root.style.fontSize=[100,112,125][z]+'%'};
-q('#menu').onclick=()=>ul.classList.toggle('open');
-ul.onclick=()=>ul.classList.remove('open');
+const nav=q('nav'),isi=q('nav .wrap'),menu=q('#menu');
+const tutup=()=>{ul.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+const pas=()=>{tutup();nav.classList.remove('ringkas');if(isi.scrollWidth>isi.clientWidth)nav.classList.add('ringkas')};
+menu.onclick=()=>menu.setAttribute('aria-expanded',ul.classList.toggle('open'));
+ul.onclick=tutup;
+addEventListener('keydown',e=>{if(e.key=='Escape')tutup()});
+addEventListener('click',e=>{if(!nav.contains(e.target))tutup()});
+addEventListener('resize',pas);
+new MutationObserver(pas).observe(q('#navAuth'),{childList:true});
+new MutationObserver(pas).observe(q('#navAdminItem'),{attributes:true});
+document.fonts.ready.then(pas);pas();
 q('#top').onclick=()=>scrollTo({top:0});
 addEventListener('scroll',()=>q('#prog').style.width=scrollY/(root.scrollHeight-innerHeight)*100+'%');
 
