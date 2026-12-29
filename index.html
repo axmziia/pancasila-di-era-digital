@@ -1047,6 +1047,55 @@ sec('refleksi','Cermin lima sila','Geser sesuai kebiasaanmu: 1 berarti jarang, 5
 sec('faq','Pertanyaan yang sering muncul','Buka pertanyaan untuk melihat jawabannya.',
 [['Bagaimana mengecek sebuah berita?','Cari sumber aslinya, lihat tanggalnya, bandingkan dengan media tepercaya, atau cek di turnbackhoax.id.'],['Apa itu deepfake?','Gambar, video, atau suara buatan AI yang meniru orang sungguhan.'],['Apa yang dilakukan jika dirundung daring?','Simpan bukti, blokir dan laporkan akunnya, lalu ceritakan kepada orang yang kamu percaya.'],['Apa itu doxing?','Menyebarkan data pribadi seseorang tanpa izin.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')));
 
+(()=>{
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const root=document.documentElement,D='[data-theme=dark]';
+
+document.head.insertAdjacentHTML('beforeend',`<style>
+${D}{--navy:#E8ECFF;--w:#151B36;--mist:#222B4D;color-scheme:dark}
+${D} :is(.tick,#sim,#admin,.c4,.rt th){background:#080C1D;color:#fff}
+${D} .hero,${D} #tryout{background:#0F1533}
+${D} :is(.nav-btn:not(.out,.danger,.ok),.ck[aria-pressed=true],.q-opt.selected,.rt tr.me,#kamus .row:hover,.tabs button[aria-pressed=true],.admin-tabs button[aria-pressed=true],.m-tabs button[aria-pressed=true],.r1 .badge,.r2 .badge,.r3 .badge,.dev-avatar:not(.alt),.dev-links a:hover,.dev-lb-close,.c1){color:#101B4F}
+${D} .ck[aria-pressed=true] b{color:#fff;background:#101B4F}
+input:not([type=radio],[type=checkbox],[type=range]),select,textarea{background:var(--w);color:var(--navy)}
+#prog{position:fixed;top:0;left:0;height:5px;background:var(--red);z-index:40}
+.tool{width:38px;height:38px;border:2.5px solid var(--navy);border-radius:50%;background:var(--w);font-weight:800;flex:none}
+#top{position:fixed;right:18px;bottom:18px;z-index:30}
+#menu{display:none}
+nav .wrap{height:auto;min-height:64px;padding-block:8px;padding-inline:clamp(12px,3vw,24px);gap:clamp(8px,1.5vw,16px)}
+nav ul{display:flex;gap:clamp(10px,1.4vw,20px)}
+nav.ringkas ul{display:none}
+nav.ringkas #menu{display:block}
+nav.ringkas #navAuth{margin-left:0}
+nav.ringkas .logo{margin-right:auto}
+nav.ringkas ul.open{display:flex;position:absolute;top:100%;left:0;right:0;max-height:70vh;overflow-y:auto;flex-direction:column;align-items:stretch;background:var(--w);padding:12px 20px;border-bottom:3px solid var(--navy)}
+nav.ringkas ul a{display:block;padding:10px 0}
+.x{border-top:3px solid var(--navy)}
+.x textarea{width:100%;min-height:120px;padding:14px;border:3px solid var(--navy);border-radius:14px;font:inherit;margin-bottom:14px}
+.row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.x input[type=range]{width:100%;margin-bottom:14px;accent-color:var(--red)}
+#radar{width:100%;max-width:380px;justify-self:center;fill:currentColor;font-size:12px}
+.x details{border-bottom:3px solid var(--navy);padding:16px 0}
+.x summary{font-weight:600;cursor:pointer}
+#cari{padding:9px 14px;border:2.5px solid var(--navy);border-radius:99px;font:inherit}
+@media(max-width:700px){.two{grid-template-columns:1fr}.nav-user{display:none}.logo{font-size:.95rem}}
+@media(max-width:420px){.logo{font-size:0}.nav-btn{padding:6px 10px;font-size:.8rem}}
+</style>`);
+
+const sec=(id,h,p,isi)=>`<section class="x" id="${id}"><div class="wrap"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="card">${isi}</div></div></section>`;
+q('#tryout').insertAdjacentHTML('beforebegin',
+sec('cek','Cek pesan mencurigakan','Tempel pesan dari grup. Alat ini hanya mengenali ciri tulisan yang patut dicurigai, bukan memastikan benar atau salahnya.',
+`<textarea id="pesan" aria-label="Pesan yang diperiksa" placeholder="Tempel pesan di sini"></textarea><button class="btn" id="periksa">Periksa pesan</button><div id="hasil" class="row2" aria-live="polite"></div>`)+
+sec('game','Sebar atau tahan?','Delapan situasi. Kumpulkan jawaban benar beruntun.',
+`<p id="skorG"></p><h3 id="soalG" style="margin:14px 0"></h3><div class="row2"><button class="btn" data-j="1">Sebar</button><button class="btn o" data-j="0">Tahan</button></div><p id="infoG" class="row2" aria-live="polite"></p>`)+
+sec('refleksi','Cermin lima sila','Geser sesuai kebiasaanmu: 1 berarti jarang, 5 berarti selalu.',
+`<div class="two"><div id="geser"></div><svg id="radar" viewBox="0 0 300 280" role="img" aria-label="Grafik radar lima sila"></svg></div><p id="saran" class="row2"></p>`)+
+sec('faq','Pertanyaan yang sering muncul','Buka pertanyaan untuk melihat jawabannya.',
+[['Bagaimana mengecek sebuah berita?','Cari sumber aslinya, lihat tanggalnya, bandingkan dengan media tepercaya, atau cek di turnbackhoax.id.'],['Apa itu deepfake?','Gambar, video, atau suara buatan AI yang meniru orang sungguhan.'],['Apa yang dilakukan jika dirundung daring?','Simpan bukti, blokir dan laporkan akunnya, lalu ceritakan kepada orang yang kamu percaya.'],['Apa itu doxing?','Menyebarkan data pribadi seseorang tanpa izin.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')));
+
 // navigasi, tema, ukuran huruf
 const ul=q('nav ul');
 ul.insertAdjacentHTML('afterbegin','<li><a href="#cek">Latihan</a></li>');
