@@ -205,8 +205,8 @@ table.rt{width:100%;border-collapse:collapse;min-width:620px}
 .field input,.field select{width:100%;padding:11px 14px;border:2.5px solid var(--navy);border-radius:12px;font:inherit;background:#fff}
 .m-err{color:var(--red);font-size:.9rem;font-weight:600;min-height:1.2em;margin:6px 0 12px}
 .m-box .btn{width:100%;text-align:center}
-  
-  /* developer profile */
+
+/* developer profile */
 #dev{background:var(--w);border-top:3px solid var(--navy)}
 .dev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
 .dev-card{background:var(--w);border:3px solid var(--navy);border-radius:24px;padding:32px;box-shadow:8px 8px 0 var(--navy);display:flex;gap:24px;align-items:flex-start;transition:transform .15s,box-shadow .15s}
@@ -449,7 +449,7 @@ footer small{max-width:22rem;opacity:.9}
 </div>
 </div></section>
 
-  <section id="dev"><div class="wrap">
+<section id="dev"><div class="wrap">
 <div class="sh">
   <h2>Tim developer</h2>
   <p>Dua mahasiswa TRPL 1B di balik perancangan antarmuka, logika interaktif, dan integrasi data modul Pancasila di Era Digital.</p>
@@ -479,7 +479,7 @@ footer small{max-width:22rem;opacity:.9}
       <h3>Thufaila Tsabita</h3>
       <span class="dev-role">Developer 2</span>
       <p class="dev-meta">NIM: 2605181057 &bull; Kelas TRPL 1B</p>
-           <div class="dev-links">
+      <div class="dev-links">
         <a href="https://github.com/ailats?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.instagram.com/thufaila.ts?evlk=MWtyZmM1M2ExYWRmNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
@@ -538,311 +538,397 @@ const SUPABASE_KEY='sb_publishable_e1YqvujiGeLaoI9ST_FboQ_r8ZLm8Sb';
 const ADMIN_CRED={nim:'admin',kelas:'ADMIN',nama:'Administrator'};
 const K_CUR='pd_cur_supa_v1';
 
-// ticker
-$('#tk').innerHTML=('<span>Hoaks</span><span>Deepfake</span><span>Doxing</span><span>Cyberbullying</span><span>Ujaran kebencian</span><span>Buzzer</span>').repeat(4);
+// Ticker
+const tickItems='<span>Hoaks</span><span>Deepfake</span><span>Doxing</span><span>Cyberbullying</span><span>Ujaran kebencian</span><span>Buzzer</span>';
+$('#tk').innerHTML=tickItems.repeat(2);
 
-// hero gate
-const gate=$('#gate'),boxes=$$('#gate input'),vd=$('#verdict');
-$('#shareBtn').onclick=e=>{gate.hidden=!gate.hidden;e.target.setAttribute('aria-expanded',!gate.hidden)};
-boxes.forEach(b=>b.onchange=()=>{
-  const n=boxes.filter(x=>x.checked).length;
-  vd.className=n==3?'ok':'';
-  vd.textContent=n==3?'Lolos. Silakan bagikan, sertakan sumbernya.':n==0?'Belum ada jawaban. Coba centang yang benar-benar kamu tahu.':'Belum aman dibagikan. Cek portal resmi kampus dulu.';
+// Hero gate
+const shareBtn=$('#shareBtn'),gate=$('#gate'),verdict=$('#verdict');
+shareBtn.addEventListener('click',()=>{
+  const open=!gate.hidden;
+  gate.hidden=open;
+  shareBtn.setAttribute('aria-expanded',String(!open));
 });
+$$('#gate input').forEach(cb=>cb.addEventListener('change',()=>{
+  const n=$$('#gate input:checked').length;
+  verdict.classList.toggle('ok',n===3);
+  verdict.textContent=n===3
+    ?'Layak dibagikan. Sumbernya jelas dan tidak memicu panik.'
+    :n===0?'Belum ada jawaban. Coba centang yang benar-benar kamu tahu.'
+    :`Baru ${n}/3 terpenuhi. Tahan dulu sebelum menekan bagikan.`;
+}));
 
-// sila
-const ic=[
-'<svg viewBox="0 0 80 80"><polygon points="40,6 49,30 75,31 54,47 62,73 40,58 18,73 26,47 5,31 31,30" fill="currentColor"/></svg>',
-'<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="7"><rect x="6" y="26" width="38" height="28" rx="14"/><rect x="36" y="26" width="38" height="28" rx="14"/></svg>',
-'<svg viewBox="0 0 80 80" fill="currentColor"><rect x="35" y="44" width="10" height="32" rx="3"/><circle cx="40" cy="28" r="20"/><circle cx="20" cy="40" r="13"/><circle cx="60" cy="40" r="13"/></svg>',
-'<svg viewBox="0 0 80 80" fill="currentColor"><path d="M4 12C4 36 18 36 24 30L56 30C62 36 76 36 76 12C70 26 64 22 58 20L22 20C16 22 10 26 4 12Z"/><path d="M24 30L56 30L50 68L40 76L30 68Z"/></svg>',
-'<svg viewBox="0 0 80 80" fill="currentColor"><path d="M38 76V20" stroke="currentColor" stroke-width="5"/><ellipse cx="28" cy="26" rx="7" ry="12" transform="rotate(-25 28 26)"/><ellipse cx="48" cy="26" rx="7" ry="12" transform="rotate(25 48 26)"/><ellipse cx="26" cy="46" rx="7" ry="12" transform="rotate(-25 26 46)"/><ellipse cx="50" cy="46" rx="7" ry="12" transform="rotate(25 50 46)"/><circle cx="38" cy="10" r="7"/></svg>'];
-const sila=[
-['Ketuhanan Yang Maha Esa','Toleransi digital','Media sosial mempertemukan jutaan orang dari latar agama berbeda. Tanpa toleransi, perbedaan keyakinan mudah dipelintir menjadi konflik.','Mengucapkan selamat hari raya dengan tulus, tidak merendahkan simbol agama lain, dan menjaga diskusi keagamaan tetap tenang.','Sebarkan pesan damai dan jangan ikut memanaskan debat SARA di kolom komentar.'],
-['Kemanusiaan yang Adil dan Beradab','Empati dan anti-bullying','Anonimitas membuat orang lupa bahwa ruang digital tetap harus menjunjung martabat manusia.','Menolak cyberbullying, tidak menyebar data pribadi (doxing), dan tidak menghina fisik atau latar belakang orang lain.','Terapkan “think before type”: tulis komentar yang tulus, sopan, dan menghormati perasaan orang lain.'],
-['Persatuan Indonesia','Anti-hoaks dan kebinekaan','Algoritma sering mendorong konten provokatif dan deepfake karena memicu emosi tinggi yang merusak persatuan.','Memverifikasi berita sebelum meneruskannya ke grup chat, dan bangga mengangkat budaya serta produk lokal.','Cek fakta lewat sumber kredibel, dan jadilah penengah yang menyejukkan saat media sosial terbelah.'],
-['Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan','Diskusi sehat dan demokratis','Ruang digital adalah forum publik modern. Demokrasi yang sehat butuh warga yang berargumen dengan data dan nalar jernih.','Menghargai beda pendapat di forum, mengutamakan musyawarah, dan tidak memakai akun bot atau buzzer untuk menyerang opini lain.','Sampaikan kritik berbasis fakta dan solusi, dan dengarkan sudut pandang lain dengan pikiran terbuka.'],
-['Keadilan Sosial bagi Seluruh Rakyat Indonesia','Hak cipta dan akses yang adil','Keadilan digital berarti melindungi hak cipta kreator dari pembajakan dan memastikan karya mereka dihargai.','Mencantumkan kredit saat repost, menolak konten bajakan, dan mendukung karya otentik kreator lokal.','Biasakan menulis kredit sumber (cr: @pembuat) dan hargai proses kreatif di balik setiap karya.']];
-$('#bands').innerHTML=sila.map((s,i)=>`<article class="band c${i+1}${i==0?' open':''}"><button class="bh" aria-expanded="${i==0}"><span class="num">${i+1}</span><span class="bt"><b>${s[0]}</b><em>${s[1]}</em></span>${ic[i]}</button><div class="bp"><div><div class="bi"><div><h4>Kenapa penting</h4><p>${s[2]}</p></div><div><h4>Contoh di media sosial</h4><p>${s[3]}</p></div><div><h4>Yang bisa kamu lakukan</h4><p>${s[4]}</p></div></div></div></div></article>`).join('');
-$$('.bh').forEach(b=>b.onclick=()=>{
-  const band=b.parentElement,was=band.classList.contains('open');
-  $$('.band').forEach(x=>{x.classList.remove('open');x.querySelector('.bh').setAttribute('aria-expanded',false)});
-  if(!was){band.classList.add('open');b.setAttribute('aria-expanded',true)}
-});
+// Lima Sila
+const SILA=[
+  {n:'01',t:'Ketuhanan Yang Maha Esa',e:'Integritas & kejujuran batin',c:'c1',
+   w:'Menjaga kejujuran saat tidak ada yang mengawasi, termasuk tidak memanipulasi fakta atau menyebar fitnah atas nama agama.',
+   m:'Akun anonim mengutip ayat/dalil palsu untuk menyerang kelompok lain atau menjual kepanikan.',
+   d:'Cek konteks dan sumber sebelum mengutip nilai keagamaan, serta hormati perbedaan keyakinan di kolom komentar.'},
+  {n:'02',t:'Kemanusiaan yang Adil dan Beradab',e:'Empati & martabat manusia',c:'c2',
+   w:'Di balik setiap avatar ada manusia sungguhan. Doxing, body shaming, dan perundungan daring merampas martabat mereka.',
+   m:'Menyebarkan foto korban kecelakaan, mempermalukan kesalahan orang, atau ikut memaki ramai-ramai.',
+   d:'Tahan komentar merendahkan, laporkan doxing, dan bela korban dengan bahasa yang tegas namun beradab.'},
+  {n:'03',t:'Persatuan Indonesia',e:'Saring sebelum sharing',c:'c3',
+   w:'Algoritma diuntungkan oleh polarisasi. Kewaspadaan kolektif mencegah isu lokal berubah jadi konflik komunal.',
+   m:'Potongan video lama dipelintir dengan narasi provokatif agar grup WhatsApp saling curiga.',
+   d:'Verifikasi lintas media sebelum meneruskan kabar, dan hindari memperkeruh perdebatan antarwilayah atau suku.'},
+  {n:'04',t:'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan',e:'Diskusi sehat & musyawarah',c:'c4',
+   w:'Demokrasi digital butuh argumen, bukan sekadar suara paling keras, buzzer bayaran, atau pembungkaman.',
+   m:'Serangan terkoordinasi (brigading) untuk mematikan kritik atau menyamakan opini dengan kebenaran.',
+   d:'Tanggapi gagasan bukan orangnya, akui kekeliruan saat data membantah, dan dukung ruang diskusi terbuka.'},
+  {n:'05',t:'Keadilan Sosial bagi Seluruh Rakyat Indonesia',e:'Kredit karya & akses setara',c:'c5',
+   w:'Keadilan di ruang digital berarti menghargai kerja kreatif, transparansi informasi, dan akses yang tidak timpang.',
+   m:'Mengambil ilustrasi atau riset kreator kecil tanpa izin lalu memonetisasinya sendiri.',
+   d:'Cantumkan kredit pembuat asli, gunakan lisensi terbuka secara etis, dan bagikan edukasi yang mudah dipahami.'}
+];
+const ICON='<svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4"><circle cx="36" cy="36" r="28"/><path d="M24 36h24M36 24v24" stroke-linecap="round"/></svg>';
+$('#bands').innerHTML=SILA.map((s,i)=>`
+<div class="band ${s.c}" id="s${i+1}">
+  <button class="bh" aria-expanded="false" aria-controls="bp${i}">
+    <span class="num">${s.n}</span>
+    <span class="bt"><b>${s.t}</b><em>${s.e}</em></span>
+    ${ICON}
+  </button>
+  <div class="bp" id="bp${i}"><div><div class="bi">
+    <div><h4>Mengapa penting</h4><p>${s.w}</p></div>
+    <div><h4>Wujud di layar</h4><p>${s.m}</p></div>
+    <div><h4>Kebiasaan hari ini</h4><p>${s.d}</p></div>
+  </div></div></div>
+</div>`).join('');
+$$('.bh').forEach(btn=>btn.addEventListener('click',()=>{
+  const band=btn.closest('.band');
+  const open=!band.classList.contains('open');
+  band.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',String(open));
+}));
 
-// pledge
-$$('.ck').forEach(b=>b.onclick=()=>{
-  const on=b.getAttribute('aria-pressed')!='true';
-  b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✓':'';
-  const n=$$('.ck[aria-pressed=true]').length;
-  $('#bar').style.width=n/3*100+'%';
-  $('#stamp').classList.toggle('on',n==3);
-});
-$('#nameIn').oninput=e=>$('#nm').textContent=e.target.value.trim()||'netizen';
+// Pledge
+const bar=$('#bar'),stamp=$('#stamp'),nm=$('#nm'),nameIn=$('#nameIn');
+$$('.ck').forEach(ck=>ck.addEventListener('click',()=>{
+  const p=ck.getAttribute('aria-pressed')==='true';
+  ck.setAttribute('aria-pressed',String(!p));
+  const cnt=$$('.ck[aria-pressed="true"]').length;
+  bar.style.width=(cnt/3*100)+'%';
+  stamp.classList.toggle('on',cnt===3);
+}));
+nameIn.addEventListener('input',()=>{nm.textContent=nameIn.value.trim()||'netizen';});
 
-// simulasi
-const sc=[
-{t:'Berita viral tanpa sumber',a:'@info_heboh24',bad:'“KATANYA BESOK SERVER KAMPUS DIHAPUS DAN SEMUA NILAI HILANG!! SEBARKAN SEKARANG!!”',good:'“Info resmi: besok ada pemeliharaan server kampus pukul 01.00–03.00 WIB. Data nilai tetap aman.”',
- bc:[['user_panik','Waduh parah! Langsung forward ke semua grup!!'],['netizen_emosi','Ayo serbu akun adminnya ramai-ramai!']],
- gc:[['mahasiswa_bijak','Terima kasih infonya, sudah kucek di portal resmi kampus.'],['teman_kelas','Sip, berarti besok pagi sudah normal lagi.']],
- bi:'Menyebarkan berita tanpa cek fakta memicu kepanikan massal dan memecah belah ruang digital. Ini bertentangan dengan Sila ke-3.',gi:'Memverifikasi sebelum membagikan menjaga ketenangan bersama. Inilah Sila ke-3 dalam praktik.',m:[[92,88,16],[8,14,88]]},
-{t:'Perbedaan keyakinan',a:'@panas_sara',bad:'“Lihat ritual aneh mereka! Ngapain sih beribadah begitu?! [video acara ibadah warga, direkam tanpa izin]”',good:'“Warga lintas agama kerja bakti bersama merawat rumah ibadah menjelang hari raya.”',
- bc:[['netizen_nyinyir','Setuju, kelompok itu memang bikin resah!'],['akun_provokator','Viralkan biar semua tahu!']],
- gc:[['warga_rukun','Senang lihat tetangga saling bantu, selamat hari raya ya!'],['mahasiswa_toleran','Ini baru toleransi yang nyata.']],
- bi:'Merendahkan ibadah orang lain memicu konflik dan memecah belah masyarakat. Ini bertentangan dengan Sila ke-1 dan ke-3.',gi:'Menghormati ibadah dan merayakan kebersamaan lintas keyakinan adalah Sila ke-1 dalam praktik.',m:[[80,86,20],[6,10,90]]},
-{t:'Karya kreator lokal',a:'@ilustrasi_nusantara',bad:'“Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual.”',good:'“Butuh 3 hari menggambar ilustrasi karakter budaya Nusantara ini secara manual.”',
- bc:[['repost_tanpa_izin','Lumayan nih, kuposting ulang tanpa kredit aja.'],['crop_watermark','Watermark-nya kupotong aja biar kelihatan karya sendiri.']],
- gc:[['galeri_seni','Izin repost di story dengan tag @ilustrasi_nusantara ya!'],['kolektor_lokal','Detail batiknya rapi banget, karya manusia memang beda rasanya.']],
- bi:'Mengambil karya tanpa kredit atau izin merugikan hak kreator. Ini bertentangan dengan Sila ke-5.',gi:'Mencantumkan sumber dan menghormati hak cipta adalah keadilan sosial di ekosistem kreatif digital (Sila ke-5).',m:[[60,40,25],[5,8,90]]}];
-const ml=['Informasi keliru menyebar','Tensi emosi','Kepercayaan publik'];
-let cur=0,safe=false;
-$('#tabs').innerHTML=sc.map((s,i)=>`<button aria-pressed="${i==0}">${s.t}</button>`).join('');
-$('#meters').innerHTML=ml.map(l=>`<div class="mt"><div><span>${l}</span><span class="v">0%</span></div><div class="tk"><i></i></div></div>`).join('');
-$$('#tabs button').forEach((b,i)=>b.onclick=()=>{cur=i;$$('#tabs button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j));draw()});
-$('#sw').onclick=()=>{safe=!safe;$('#sw').setAttribute('aria-pressed',safe);draw()};
-function draw(){
-  const s=sc[cur],m=s.m[+safe];
-  $('#swT').textContent=safe?'Mode Pancasila':'Mode impulsif';
-  $('#swD').textContent=safe?'Saring dulu, hargai sumber, baru merespons.':'Langsung bagikan dan komentar.';
-  $('#au').textContent=s.a;$('#pb').textContent=safe?s.good:s.bad;
-  $('#av').textContent=safe?'✓':'!';$('#av').style.background=safe?'var(--leaf)':'var(--red)';
-  $('#feed').classList.toggle('ok',safe);
-  $('#cms').innerHTML=(safe?s.gc:s.bc).map(c=>`<div class="cm"><b>@${c[0]}:</b> ${c[1]}</div>`).join('');
-  $$('.mt').forEach((e,i)=>{
-    const bad=i<2?!safe:safe;
-    e.querySelector('.v').textContent=m[i]+'%';
-    const f=e.querySelector('i');f.style.width=m[i]+'%';f.style.background=bad?'var(--red)':'var(--sun)';
-    if(i==2&&!safe)f.style.background='var(--red)';
-    if(i==2&&safe)f.style.background='#3DDC97';
-  });
-  $('#insight').textContent=safe?s.gi:s.bi;
+// Simulator
+const SCENARIOS=[
+  {tab:'Hoaks kampus',av:'!',au:'@info_heboh24',
+   pb:'“KATANYA BESOK SERVER KAMPUS DIHAPUS DAN SEMUA NILAI HILANG!! SEBARKAN SEKARANG!!”',
+   raw:{panik:92,trust:12,empati:18,comments:[['@panik_maba','Aduh beneran nggak sih? Aku forward ke grup angkatan.'],['@provokator','Kampus emang nggak becus, bikin rusuh aja!']]},
+   filt:{panik:14,trust:88,empati:82,comments:[['@akademik_info','Tautan pengumuman resmi ada di portal kampus; server hanya maintenance 2 jam.'],['@teman_kelas','Makasih udah dicek dulu, grup jadi nggak ikut panik.']]},
+   insight:'Menahan tombol bagikan memutus kepanikan berantai dan menjaga kepercayaan pada informasi publik.'},
+  {tab:'Doxing & aib',av:'@',au:'@spill_kampus',
+   pb:'Foto KTP & nomor HP mahasiswa yang telat bayar UKT diunggah tanpa sensor.',
+   raw:{panik:76,trust:20,empati:8,comments:[['@warga_net','Waduh nomornya kelihatan jelas, jangan di-RT.'],['@julid_24','Biar kapok sekalian sebar alamatnya.']]},
+   filt:{panik:18,trust:74,empati:94,comments:[['@moderator','Postingan dihapus karena melanggar privasi dan martabat manusia.'],['@bem_advokasi','Kalau ada masalah administrasi, salurkan lewat kanal resmi.']]},
+   insight:'Sila ke-2 menolak menjadikan aib atau data pribadi orang lain sebagai hiburan massal.'},
+  {tab:'Kredit karya',av:'★',au:'@repost_keren',
+   pb:'Ilustrasi budaya lokal diunggah ulang tanpa nama seniman, watermark dipotong.',
+   raw:{panik:30,trust:28,empati:32,comments:[['@kolektor','Bagus banget! Save buat wallpaper.'],['@kreator_asli','Ini karya aku, minimal sebut nama dong.']]},
+   filt:{panik:10,trust:92,empati:90,comments:[['@repost_keren','Maaf, sudah kusunting dan kucantumkan tautan portofolio kreator aslinya.'],['@kreator_asli','Apresiasi banget, terima kasih sudah menghargai prosesnya.']]},
+   insight:'Memberi kredit bukan sekadar sopan santun, tetapi keadilan ekonomi di ekosistem digital.'}
+];
+let scIdx=0,filtered=false;
+const tabsEl=$('#tabs'),sw=$('#sw'),metersEl=$('#meters'),feedEl=$('#feed');
+function renderSim(){
+  tabsEl.innerHTML=SCENARIOS.map((s,i)=>`<button type="button" aria-pressed="${i===scIdx}">${s.tab}</button>`).join('');
+  tabsEl.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{scIdx=i;renderSim();}));
+  const sc=SCENARIOS[scIdx];
+  const st=filtered?sc.filt:sc.raw;
+  sw.setAttribute('aria-pressed',String(filtered));
+  $('#swT').textContent=filtered?'Mode saringan Pancasila':'Mode impulsif';
+  $('#swD').textContent=filtered?'Diverifikasi, berempati, dan berkeadilan.':'Langsung bagikan dan komentar.';
+  $('#av').textContent=sc.av;$('#au').textContent=sc.au;$('#pb').textContent=sc.pb;
+  feedEl.classList.toggle('ok',filtered);
+  $('#cms').innerHTML=st.comments.map(([u,t])=>`<div class="cm"><b>${u}:</b> ${t}</div>`).join('');
+  const defs=[['Kepanikan lini masa',st.panik,'var(--red)'],['Kepercayaan publik',st.trust,'var(--leaf)'],['Empati & keadilan',st.empati,'var(--sky)']];
+  metersEl.innerHTML=defs.map(([l,v,c])=>`<div class="mt"><div><span>${l}</span><span>${v}%</span></div><div class="tk"><i style="width:${v}%;background:${c}"></i></div></div>`).join('');
+  $('#insight').textContent=sc.insight;
 }
-draw();
+sw.addEventListener('click',()=>{filtered=!filtered;renderSim();});
+renderSim();
 
-// ===== SUPABASE REST HELPER =====
-async function sb(path,{method='GET',body,prefer}={}){
-  const cleanPath=path.replace(/^\/+/,'');
-  const res=await fetch(`${SUPABASE_URL}/rest/v1/${cleanPath}`,{
-    method,
+// Developer Lightbox
+const devLb=$('#devLightbox'),devLbImg=$('#devLbImg'),devLbCap=$('#devLbCaption');
+$$('[data-preview]').forEach(btn=>btn.addEventListener('click',()=>{
+  devLbImg.src=btn.dataset.preview;
+  devLbImg.alt=btn.dataset.caption;
+  devLbCap.textContent=btn.dataset.caption;
+  devLb.classList.add('on');
+}));
+$('#devLbClose').addEventListener('click',()=>devLb.classList.remove('on'));
+devLb.addEventListener('click',e=>{if(e.target===devLb)devLb.classList.remove('on');});
+
+// Supabase REST helper
+async function sb(path,opts={}){
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{
+    ...opts,
     headers:{
       apikey:SUPABASE_KEY,
       Authorization:`Bearer ${SUPABASE_KEY}`,
       'Content-Type':'application/json',
-      ...(prefer?{Prefer:prefer}:{})
-    },
-    body:body?JSON.stringify(body):undefined
+      ...(opts.headers||{})
+    }
   });
-  const text=await res.text();
-  const data=text?JSON.parse(text):null;
-  if(!res.ok) throw new Error(data?.message||`HTTP ${res.status}`);
-  return data;
+  if(!res.ok)throw new Error(await res.text()||res.statusText);
+  if(res.status===204)return null;
+  const txt=await res.text();
+  return txt?JSON.parse(txt):null;
 }
 
+const DEFAULT_SOAL=[
+  {pertanyaan:'Saat melihat kabar darurat kampus tanpa sumber resmi di grup WA, tindakan paling sesuai Pancasila adalah...',pilihan:['Langsung meneruskan agar teman waspada','Menyebarkan dengan tambahan tanda tanya','Memeriksa portal resmi kampus sebelum membagikan','Membalas dengan sindiran keras'],jawaban:2},
+  {pertanyaan:'Mengunggah foto KTP orang lain untuk mempermalukan utangnya melanggar sila ke-...',pilihan:['Sila ke-1','Sila ke-2','Sila ke-4','Sila ke-5'],jawaban:1},
+  {pertanyaan:'Sikap yang mencerminkan Sila ke-4 dalam diskusi kebijakan publik di media sosial adalah...',pilihan:['Mengerahkan akun bot untuk membungkam lawan','Berdebat berbasis data dan menghargai argumen','Menghapus semua komentar yang berbeda pendapat','Menjadikan perbedaan pilihan sebagai permusuhan'],jawaban:1},
+  {pertanyaan:'Mengambil ilustrasi kreator lokal lalu menghapus watermark tanpa izin bertentangan dengan...',pilihan:['Sila ke-5 (keadilan & penghargaan karya)','Sila ke-1 (kejujuran batin)','Sila ke-3 (persatuan)','Sila ke-4 (musyawarah)'],jawaban:0}
+];
+
+let currentUser=null;
+let questions=[];
+let participants=[];
 let authMode='login';
-let curUser=(()=>{try{return JSON.parse(localStorage.getItem(K_CUR))}catch{return null}})();
-let cacheQuestions=[];
-let cacheUsers=[];
-let cacheAttempts={};
-const isAdmin=()=>curUser&&curUser.role==='admin';
 
-const modal=$('#authModal'),authErr=$('#authErr');
-const openModal=(m='login')=>{setAuthMode(m);modal.classList.add('on');$('#inNim').focus()};
-const closeModal=()=>{modal.classList.remove('on');authErr.textContent=''};
-const setAuthMode=m=>{
-  authMode=m;
-  const reg=m==='register';
-  $('#tabLogin').setAttribute('aria-pressed',!reg);
-  $('#tabRegister').setAttribute('aria-pressed',reg);
-  $('#fieldNama').hidden=!reg;
-  $('#inNama').required=reg;
-  $('#authSubmit').textContent=reg?'Daftar & Masuk':'Masuk';
+function getSession(){
+  try{return JSON.parse(localStorage.getItem(K_CUR)||'null');}catch{return null;}
+}
+function setSession(u){
+  currentUser=u;
+  if(u)localStorage.setItem(K_CUR,JSON.stringify(u));
+  else localStorage.removeItem(K_CUR);
+}
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// Auth Modal
+const authModal=$('#authModal'),authForm=$('#authForm'),authErr=$('#authErr');
+function openAuth(mode='login'){
+  authMode=mode;
+  $('#tabLogin').setAttribute('aria-pressed',String(mode==='login'));
+  $('#tabRegister').setAttribute('aria-pressed',String(mode==='register'));
+  $('#fieldNama').hidden=mode==='login';
+  $('#inNama').required=mode==='register';
+  $('#authSubmit').textContent=mode==='login'?'Masuk':'Daftar Akun';
   authErr.textContent='';
-};
+  authModal.classList.add('on');
+  $('#inNim').focus();
+}
+function closeAuth(){authModal.classList.remove('on');authForm.reset();}
+$('#openAuthBtn').addEventListener('click',()=>openAuth('login'));
+$('#toLoginBtn').addEventListener('click',()=>openAuth('login'));
+$('#closeModal').addEventListener('click',closeAuth);
+authModal.addEventListener('click',e=>{if(e.target===authModal)closeAuth();});
+$('#tabLogin').addEventListener('click',()=>openAuth('login'));
+$('#tabRegister').addEventListener('click',()=>openAuth('register'));
 
-$('#tabLogin').onclick=()=>setAuthMode('login');
-$('#tabRegister').onclick=()=>setAuthMode('register');
-$('#closeModal').onclick=closeModal;
-modal.onclick=e=>{if(e.target===modal)closeModal()};
-$('#openAuthBtn').onclick=()=>openModal('login');
-$('#toLoginBtn').onclick=()=>openModal('register');
-
-$('#authForm').onsubmit=async e=>{
+authForm.addEventListener('submit',async e=>{
   e.preventDefault();
-  const nama=$('#inNama').value.trim();
+  authErr.textContent='';
   const nim=$('#inNim').value.trim();
   const kelas=$('#inKelas').value.trim();
-  authErr.textContent='Memproses...';
+  const nama=$('#inNama').value.trim();
+  if(!nim||!kelas)return;
+
+  if(nim.toLowerCase()===ADMIN_CRED.nim && kelas.toUpperCase()===ADMIN_CRED.kelas){
+    setSession({role:'admin',nama:ADMIN_CRED.nama,nim:'admin',kelas:'ADMIN'});
+    closeAuth();
+    await refreshAll();
+    return;
+  }
 
   try{
-    if(nim.toLowerCase()===ADMIN_CRED.nim && kelas===ADMIN_CRED.kelas){
-      curUser={nama:ADMIN_CRED.nama,nim:ADMIN_CRED.nim,kelas:ADMIN_CRED.kelas,role:'admin'};
-    } else if(authMode==='register'){
-      if(!nama){authErr.textContent='Nama lengkap wajib diisi.';return}
-      const rows=await sb('mahasiswa_users',{method:'POST',prefer:'return=representation',body:{nama,nim,kelas}});
-      curUser={...rows[0],role:'student'};
-    } else {
-      const q=`nim=eq.${encodeURIComponent(nim)}&kelas=ilike.${encodeURIComponent(kelas)}&select=*`;
-      const rows=await sb(`mahasiswa_users?${q}`);
-      if(!rows.length){authErr.textContent='Akun tidak ditemukan. Periksa NIM/Kelas atau Register.';return}
-      curUser={...rows[0],role:'student'};
+    const rows=await sb(`mahasiswa?nim=eq.${encodeURIComponent(nim)}&select=*`);
+    if(authMode==='register'){
+      if(rows&&rows.length){authErr.textContent='NIM sudah terdaftar. Silakan Login.';return;}
+      const created=await sb('mahasiswa',{
+        method:'POST',
+        headers:{Prefer:'return=representation'},
+        body:JSON.stringify({nama:nama||nim,nim,kelas,sudah_kuis:false,skor:0})
+      });
+      const u=Array.isArray(created)?created[0]:created;
+      setSession({role:'student',id:u.id,nama:u.nama,nim:u.nim,kelas:u.kelas});
+    }else{
+      if(!rows||!rows.length){authErr.textContent='NIM belum terdaftar. Silakan Register dulu.';return;}
+      const u=rows[0];
+      if(u.kelas.toLowerCase()!==kelas.toLowerCase()){authErr.textContent='Kelas tidak sesuai dengan NIM.';return;}
+      setSession({role:'student',id:u.id,nama:u.nama,nim:u.nim,kelas:u.kelas});
     }
-    localStorage.setItem(K_CUR,JSON.stringify(curUser));
-    $('#authForm').reset();
-    closeModal();
-    await syncAll();
+    closeAuth();
+    await refreshAll();
   }catch(err){
-    authErr.textContent=String(err.message).includes('duplicate')||String(err.message).includes('409')
-      ?'NIM sudah terdaftar. Silakan Login.'
-      :err.message;
+    authErr.textContent='Gagal terhubung ke database: '+err.message;
   }
-};
+});
 
-function logout(){
-  curUser=null;
-  localStorage.removeItem(K_CUR);
-  syncAll();
+function renderNav(){
+  const navAuth=$('#navAuth');
+  const isAdmin=currentUser?.role==='admin';
+  $('#navAdminItem').hidden=!isAdmin;
+  $('#admin').hidden=!isAdmin;
+  if(!currentUser){
+    navAuth.innerHTML='<button class="nav-btn" id="openAuthBtn">Masuk / Daftar</button>';
+    $('#openAuthBtn').addEventListener('click',()=>openAuth('login'));
+    return;
+  }
+  navAuth.innerHTML=`
+    <span class="nav-user">${esc(currentUser.nama)} (${esc(currentUser.kelas)})</span>
+    <button class="nav-btn out" id="logoutBtn" type="button">Keluar</button>`;
+  $('#logoutBtn').addEventListener('click',async()=>{
+    setSession(null);
+    await refreshAll();
+  });
 }
 
-function renderAuth(){
-  const nav=$('#navAuth');
-  $('#navAdminItem').hidden=!isAdmin();
-  $('#admin').hidden=!isAdmin();
-  if(curUser){
-    const tag=isAdmin()?' [ADMIN]':'';
-    nav.innerHTML=`<span class="nav-user">${curUser.nama}${tag}</span><button class="nav-btn out" id="logoutBtn" type="button">Keluar</button>`;
-    $('#logoutBtn').onclick=logout;
-    $('#toGate').hidden=true;
-    $('#toQuiz').hidden=false;
-    $('#toUserInfo').textContent=`${curUser.nama} • ${curUser.nim} • ${curUser.kelas}`;
-    $('#nameIn').value=curUser.nama;
-    $('#nm').textContent=curUser.nama;
-  } else {
-    nav.innerHTML=`<button class="nav-btn" id="openAuthBtn" type="button">Masuk / Daftar</button>`;
-    $('#openAuthBtn').onclick=()=>openModal('login');
-    $('#toGate').hidden=false;
-    $('#toQuiz').hidden=true;
+async function loadQuestions(){
+  try{
+    const rows=await sb('soal_kuis?select=*&order=id.asc');
+    if(Array.isArray(rows)&&rows.length){
+      questions=rows.map(r=>({
+        id:r.id,
+        pertanyaan:r.pertanyaan,
+        pilihan:Array.isArray(r.pilihan)?r.pilihan:JSON.parse(r.pilihan||'[]'),
+        jawaban:Number(r.jawaban)
+      }));
+      return;
+    }
+  }catch(_){}
+  questions=DEFAULT_SOAL.map((q,i)=>({...q,id:i+1}));
+}
+
+async function loadParticipants(){
+  try{
+    const rows=await sb('mahasiswa?select=*&order=skor.desc,nama.asc');
+    participants=Array.isArray(rows)?rows:[];
+  }catch(_){
+    participants=[];
   }
 }
 
 function renderQuiz(){
-  const qs=cacheQuestions;
-  $('#toQuestionCount').textContent=`${qs.length} soal pilihan ganda`;
-  const prev=curUser?cacheAttempts[curUser.nim]:null;
-  const locked=Boolean(prev)&&!isAdmin();
+  const gateBox=$('#toGate'),quizBox=$('#toQuiz');
+  if(!currentUser||currentUser.role==='admin'){
+    gateBox.hidden=false;
+    quizBox.hidden=true;
+    if(currentUser?.role==='admin'){
+      gateBox.querySelector('h3').textContent='Masuk sebagai Admin';
+      gateBox.querySelector('p').textContent='Kelola soal dan reset percobaan mahasiswa di Panel Admin CRUD.';
+      $('#toLoginBtn').hidden=true;
+    }else{
+      gateBox.querySelector('h3').textContent='Belum masuk akun mahasiswa';
+      $('#toLoginBtn').hidden=false;
+    }
+    return;
+  }
+  gateBox.hidden=true;
+  quizBox.hidden=false;
+  $('#toUserInfo').textContent=`Mahasiswa: ${currentUser.nama} (${currentUser.nim} · ${currentUser.kelas})`;
+  $('#toQuestionCount').textContent=`${questions.length} soal pilihan ganda`;
 
+  const me=participants.find(p=>p.nim===currentUser.nim)||{sudah_kuis:false,skor:0};
+  const locked=Boolean(me.sudah_kuis);
   $('#toLockBanner').hidden=!locked;
-  $('#submitQuizBtn').disabled=locked||qs.length===0;
+  $('#submitQuizBtn').disabled=locked;
 
-  $('#quizForm').innerHTML=qs.map((item,idx)=>`
-    <div class="q-item" data-q="${idx}">
-      <h4>${idx+1}. ${item.pertanyaan}</h4>
+  const form=$('#quizForm');
+  form.innerHTML=questions.map((q,qi)=>`
+    <div class="q-item">
+      <h4>${qi+1}. ${esc(q.pertanyaan)}</h4>
       <div class="q-opts">
-        ${(item.opsi||[]).map((opt,oi)=>`
+        ${q.pilihan.map((opt,oi)=>`
           <label class="q-opt">
-            <input type="radio" name="q${idx}" value="${oi}" ${locked?'disabled':''}>
-            <span>${opt}</span>
-          </label>
-        `).join('')}
+            <input type="radio" name="q${qi}" value="${oi}" ${locked?'disabled':''}>
+            <span>${esc(opt)}</span>
+          </label>`).join('')}
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 
-  $$('#quizForm input[type=radio]').forEach(inp=>{
-    inp.onchange=()=>{
-      const box=inp.closest('.q-opts');
-      box.querySelectorAll('.q-opt').forEach(l=>l.classList.remove('selected'));
-      inp.closest('.q-opt').classList.add('selected');
-    };
-  });
+  form.querySelectorAll('.q-opt input').forEach(inp=>inp.addEventListener('change',()=>{
+    const grp=inp.closest('.q-opts');
+    grp.querySelectorAll('.q-opt').forEach(el=>el.classList.remove('selected'));
+    inp.closest('.q-opt').classList.add('selected');
+  }));
 
-  if(prev&&!isAdmin()){
-    $('#resScore').textContent=`Skor: ${prev.skor} / 100`;
-    $('#resDetail').textContent=`Benar ${prev.benar} dari ${prev.total} soal (percobaan sudah dikunci).`;
+  if(locked){
     $('#quizRes').classList.add('on');
-  } else {
+    $('#resScore').textContent=`Skor Tercatat: ${me.skor}`;
+    $('#resDetail').textContent='Percobaan kuis kamu sudah tersimpan di papan ranking.';
+  }else{
     $('#quizRes').classList.remove('on');
   }
-  $('#quizErr').textContent='';
 }
 
-$('#submitQuizBtn').onclick=async()=>{
-  if(!curUser){openModal('login');return}
-  const qs=cacheQuestions;
-  if(!qs.length){$('#quizErr').textContent='Belum ada soal kuis.';return}
-  if(cacheAttempts[curUser.nim]&&!isAdmin()){
-    $('#quizErr').textContent='Kamu sudah mengikuti kuis dan tidak bisa mengulang.';return;
+$('#submitQuizBtn').addEventListener('click',async()=>{
+  if(!currentUser||currentUser.role==='admin')return;
+  const errEl=$('#quizErr');
+  errEl.textContent='';
+  let correct=0;
+  const items=$$('#quizForm .q-item');
+  for(let i=0;i<questions.length;i++){
+    const picked=items[i].querySelector('input:checked');
+    if(!picked){errEl.textContent='Jawab semua soal terlebih dahulu sebelum mengumpulkan.';return;}
+    const ans=Number(picked.value);
+    const key=questions[i].jawaban;
+    items[i].querySelectorAll('.q-opt').forEach((lbl,idx)=>{
+      lbl.classList.remove('selected');
+      if(idx===key)lbl.classList.add('correct');
+      else if(idx===ans)lbl.classList.add('wrong');
+    });
+    if(ans===key)correct++;
   }
-
-  let unanswered=0,benar=0;
-  qs.forEach((_,idx)=>{if(!$(`input[name="q${idx}"]:checked`))unanswered++});
-  if(unanswered>0){$('#quizErr').textContent=`Masih ada ${unanswered} soal yang belum dijawab.`;return}
-  $('#quizErr').textContent='';
-
-  qs.forEach((item,idx)=>{
-    const labels=$(`.q-item[data-q="${idx}"]`).querySelectorAll('.q-opt');
-    labels.forEach(l=>l.classList.remove('selected','correct','wrong'));
-    const picked=Number($(`input[name="q${idx}"]:checked`).value);
-    if(picked===item.kunci){benar++;labels[picked].classList.add('correct')}
-    else{labels[picked].classList.add('wrong');labels[item.kunci].classList.add('correct')}
-  });
-
-  const skor=Math.round((benar/qs.length)*100);
+  const score=questions.length?Math.round((correct/questions.length)*100):0;
   try{
-    if(!isAdmin()){
-      await sb('tryout_attempts',{method:'POST',prefer:'return=representation',body:{nim:curUser.nim,skor,benar,total:qs.length}});
-      cacheAttempts[curUser.nim]={nim:curUser.nim,skor,benar,total:qs.length};
-    }
-    renderRanking();
-    const list=buildRankList();
-    const rank=list.findIndex(x=>x.nim===curUser.nim)+1;
-    $('#resScore').textContent=`Skor: ${skor} / 100`;
-    $('#resDetail').textContent=`Benar ${benar} dari ${qs.length} soal.${isAdmin()?' (Mode Admin: tidak mengunci percobaan)':` Peringkat: #${rank||'-'} dari ${list.length}. Percobaan kini terkunci.`}`;
-    $('#quizRes').classList.add('on');
-    renderQuiz();
-  }catch(err){
-    $('#quizErr').textContent=err.message;
-  }
-};
-
-function buildRankList(){
-  const map=Object.fromEntries(cacheUsers.map(u=>[u.nim,u]));
-  return Object.values(cacheAttempts)
-    .filter(a=>map[a.nim])
-    .map(a=>({...map[a.nim],...a}))
-    .sort((a,b)=>b.skor-a.skor||String(a.submitted_at||'').localeCompare(String(b.submitted_at||'')));
-}
+    await sb(`mahasiswa?nim=eq.${encodeURIComponent(currentUser.nim)}`,{
+      method:'PATCH',
+      body:JSON.stringify({sudah_kuis:true,skor:score})
+    });
+  }catch(_){}
+  $('#submitQuizBtn').disabled=true;
+  $('#toLockBanner').hidden=false;
+  $('#quizRes').classList.add('on');
+  $('#resScore').textContent=`Skor: ${score}`;
+  $('#resDetail').textContent=`Benar ${correct} dari ${questions.length} soal.`;
+  await loadParticipants();
+  renderRanking();
+});
 
 function renderRanking(){
-  const list=buildRankList();
-  $('#rankSummary').textContent=`Total peserta sudah kuis: ${list.length} mahasiswa`;
-  $('#rankBody').innerHTML=list.length?list.map((s,i)=>{
-    const r=i+1;
-    const isMe=curUser&&s.nim.toLowerCase()===curUser.nim.toLowerCase();
-    return `<tr class="${r<=3?'r'+r:''} ${isMe?'me':''}">
-      <td><span class="badge">${r}</span></td>
-      <td>${s.nama}${isMe?' (Kamu)':''}</td>
-      <td>${s.nim}</td>
-      <td>${s.kelas}</td>
-      <td><span class="pill-muted">Selesai (Terkunci)</span></td>
-      <td><span class="pill-score">${s.skor}</span></td>
+  const body=$('#rankBody');
+  const sorted=[...participants].sort((a,b)=>(b.skor||0)-(a.skor||0));
+  $('#rankSummary').textContent=`Total peserta terdaftar: ${sorted.length}`;
+  if(!sorted.length){
+    body.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px">Belum ada data ranking.</td></tr>';
+    return;
+  }
+  body.innerHTML=sorted.map((p,i)=>{
+    const cls=i===0?'r1':i===1?'r2':i===2?'r3':'';
+    const isMe=currentUser&&currentUser.nim===p.nim?'me':'';
+    return `<tr class="${cls} ${isMe}">
+      <td><span class="badge">${i+1}</span></td>
+      <td>${esc(p.nama)}</td>
+      <td>${esc(p.nim)}</td>
+      <td>${esc(p.kelas)}</td>
+      <td><span class="pill-muted">${p.sudah_kuis?'Selesai':'Belum kuis'}</span></td>
+      <td><span class="pill-score">${Number(p.skor||0)}</span></td>
     </tr>`;
-  }).join(''):'<tr><td colspan="6">Belum ada mahasiswa yang menyelesaikan kuis.</td></tr>';
+  }).join('');
 }
 
-// ===== ADMIN CRUD =====
-$('#admTabSoal').onclick=()=>{
-  $('#admTabSoal').setAttribute('aria-pressed',true);
-  $('#admTabPeserta').setAttribute('aria-pressed',false);
+// Admin Tabs & CRUD
+$('#admTabSoal').addEventListener('click',()=>{
+  $('#admTabSoal').setAttribute('aria-pressed','true');
+  $('#admTabPeserta').setAttribute('aria-pressed','false');
   $('#admSoalPanel').hidden=false;
   $('#admPesertaPanel').hidden=true;
-};
-$('#admTabPeserta').onclick=()=>{
-  $('#admTabSoal').setAttribute('aria-pressed',false);
-  $('#admTabPeserta').setAttribute('aria-pressed',true);
-  $('#admSoalPanel').hidden=true;
+});
+$('#admTabPeserta').addEventListener('click',()=>{
+  $('#admTabPeserta').setAttribute('aria-pressed','true');
+  $('#admTabSoal').setAttribute('aria-pressed','false');
   $('#admPesertaPanel').hidden=false;
-  renderAdminPeserta();
-};
+  $('#admSoalPanel').hidden=true;
+});
 
 function resetSoalForm(){
   $('#soalForm').reset();
@@ -850,333 +936,108 @@ function resetSoalForm(){
   $('#saveSoalBtn').textContent='Tambah Soal';
   $('#cancelEditSoalBtn').hidden=true;
 }
-$('#cancelEditSoalBtn').onclick=resetSoalForm;
+$('#cancelEditSoalBtn').addEventListener('click',resetSoalForm);
 
-$('#soalForm').onsubmit=async e=>{
+$('#soalForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!isAdmin())return;
   const editId=$('#editSoalId').value;
   const payload={
     pertanyaan:$('#inPertanyaan').value.trim(),
-    opsi:[$('#opt0').value.trim(),$('#opt1').value.trim(),$('#opt2').value.trim(),$('#opt3').value.trim()],
-    kunci:Number($('#inJawaban').value),
-    urutan:cacheQuestions.length+1
+    pilihan:[$('#opt0').value.trim(),$('#opt1').value.trim(),$('#opt2').value.trim(),$('#opt3').value.trim()],
+    jawaban:Number($('#inJawaban').value)
   };
-  if(editId){
-    await sb(`tryout_questions?id=eq.${editId}`,{method:'PATCH',prefer:'return=representation',body:payload});
-  } else {
-    await sb('tryout_questions',{method:'POST',prefer:'return=representation',body:payload});
+  try{
+    if(editId){
+      await sb(`soal_kuis?id=eq.${encodeURIComponent(editId)}`,{method:'PATCH',body:JSON.stringify(payload)});
+    }else{
+      await sb('soal_kuis',{method:'POST',body:JSON.stringify(payload)});
+    }
+    resetSoalForm();
+    await loadQuestions();
+    renderAdminSoal();
+    renderQuiz();
+  }catch(err){
+    alert('Gagal menyimpan soal: '+err.message);
   }
-  resetSoalForm();
-  await loadRemoteData();
-};
+});
 
 function renderAdminSoal(){
-  const labels=['A','B','C','D'];
-  $('#soalCrudList').innerHTML=cacheQuestions.map((item,i)=>`
+  const list=$('#soalCrudList');
+  list.innerHTML=questions.map((q,i)=>`
     <div class="q-crud-row">
       <div>
-        <strong>${i+1}. ${item.pertanyaan}</strong>
-        <small>Pilihan: ${(item.opsi||[]).map((o,oi)=>`${labels[oi]}. ${o}`).join(' | ')} — <b>Kunci: ${labels[item.kunci]}</b></small>
+        <strong>${i+1}. ${esc(q.pertanyaan)}</strong>
+        <small>Kunci: ${['A','B','C','D'][q.jawaban]||'-'} — ${esc(q.pilihan[q.jawaban]||'')}</small>
       </div>
       <div class="act-grp">
-        <button class="nav-btn" type="button" onclick="editSoal(${item.id})">Edit</button>
-        <button class="nav-btn danger" type="button" onclick="hapusSoal(${item.id})">Hapus</button>
+        <button class="nav-btn" type="button" data-edit="${q.id}">Edit</button>
+        <button class="nav-btn danger" type="button" data-del="${q.id}">Hapus</button>
       </div>
-    </div>
-  `).join('')||'<p>Belum ada soal.</p>';
+    </div>`).join('');
+
+  list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{
+    const q=questions.find(x=>String(x.id)===b.dataset.edit);
+    if(!q)return;
+    $('#editSoalId').value=q.id;
+    $('#inPertanyaan').value=q.pertanyaan;
+    [0,1,2,3].forEach(idx=>$(`#opt${idx}`).value=q.pilihan[idx]||'');
+    $('#inJawaban').value=String(q.jawaban);
+    $('#saveSoalBtn').textContent='Simpan Perubahan';
+    $('#cancelEditSoalBtn').hidden=false;
+    $('#inPertanyaan').focus();
+  }));
+
+  list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',async()=>{
+    if(!confirm('Hapus soal ini?'))return;
+    try{
+      await sb(`soal_kuis?id=eq.${encodeURIComponent(b.dataset.del)}`,{method:'DELETE'});
+      await loadQuestions();
+      renderAdminSoal();
+      renderQuiz();
+    }catch(err){alert('Gagal menghapus soal: '+err.message);}
+  }));
 }
-
-window.editSoal=id=>{
-  const item=cacheQuestions.find(x=>x.id===id);
-  if(!item)return;
-  $('#editSoalId').value=item.id;
-  $('#inPertanyaan').value=item.pertanyaan;
-  (item.opsi||[]).forEach((o,i)=>$(`#opt${i}`).value=o);
-  $('#inJawaban').value=item.kunci;
-  $('#saveSoalBtn').textContent='Simpan Perubahan';
-  $('#cancelEditSoalBtn').hidden=false;
-  $('#soalForm').scrollIntoView({behavior:'smooth',block:'center'});
-};
-
-window.hapusSoal=async id=>{
-  if(!isAdmin())return;
-  await sb(`tryout_questions?id=eq.${id}`,{method:'DELETE'});
-  await loadRemoteData();
-};
 
 function renderAdminPeserta(){
-  $('#adminPesertaBody').innerHTML=cacheUsers.map(u=>{
-    const att=cacheAttempts[u.nim];
-    return `<tr>
-      <td>${u.nama}</td>
-      <td>${u.nim}</td>
-      <td>${u.kelas}</td>
-      <td>${att?'1x (Terkunci)':'Belum'}</td>
-      <td>${att?`<span class="pill-score">${att.skor}</span>`:'-'}</td>
-      <td class="act-grp">
-        ${att?`<button class="nav-btn ok" type="button" onclick="editSkorMhs('${u.nim}')">Edit Skor</button><button class="nav-btn" type="button" onclick="resetPercobaanMhs('${u.nim}')">Reset Kuis</button>`:''}
-        <button class="nav-btn danger" type="button" onclick="hapusMhs('${u.nim}')">Hapus Akun</button>
-      </td>
-    </tr>`;
-  }).join('')||'<tr><td colspan="6">Belum ada akun mahasiswa.</td></tr>';
+  const body=$('#adminPesertaBody');
+  body.innerHTML=participants.map(p=>`
+    <tr>
+      <td>${esc(p.nama)}</td>
+      <td>${esc(p.nim)}</td>
+      <td>${esc(p.kelas)}</td>
+      <td>${p.sudah_kuis?'Sudah':'Belum'}</td>
+      <td>${Number(p.skor||0)}</td>
+      <td><button class="nav-btn ok" type="button" data-reset="${esc(p.nim)}">Reset Kuis</button></td>
+    </tr>`).join('');
+
+  body.querySelectorAll('[data-reset]').forEach(b=>b.addEventListener('click',async()=>{
+    const nim=b.dataset.reset;
+    try{
+      await sb(`mahasiswa?nim=eq.${encodeURIComponent(nim)}`,{
+        method:'PATCH',
+        body:JSON.stringify({sudah_kuis:false,skor:0})
+      });
+      await loadParticipants();
+      renderAdminPeserta();
+      renderRanking();
+      renderQuiz();
+    }catch(err){alert('Gagal reset: '+err.message);}
+  }));
 }
 
-window.editSkorMhs=async nim=>{
-  if(!isAdmin())return;
-  const cur=cacheAttempts[nim]?.skor??0;
-  const val=prompt('Masukkan skor baru (0-100):',cur);
-  if(val===null)return;
-  const skor=Math.max(0,Math.min(100,Number(val)||0));
-  await sb(`tryout_attempts?nim=eq.${encodeURIComponent(nim)}`,{method:'PATCH',body:{skor}});
-  await loadRemoteData();
-};
-
-window.resetPercobaanMhs=async nim=>{
-  if(!isAdmin())return;
-  await sb(`tryout_attempts?nim=eq.${encodeURIComponent(nim)}`,{method:'DELETE'});
-  await loadRemoteData();
-};
-
-window.hapusMhs=async nim=>{
-  if(!isAdmin())return;
-  if(!confirm(`Hapus akun NIM ${nim} beserta hasilnya?`))return;
-  await sb(`mahasiswa_users?nim=eq.${encodeURIComponent(nim)}`,{method:'DELETE'});
-  await loadRemoteData();
-};
-
-async function loadRemoteData(){
-  try{
-    const [qs,users,atts]=await Promise.all([
-      sb('tryout_questions?select=*&order=urutan.asc,id.asc'),
-      sb('mahasiswa_users?select=*&order=created_at.desc'),
-      sb('tryout_attempts?select=*&order=skor.desc,submitted_at.asc')
-    ]);
-    const seen=new Set();
-    cacheQuestions=(qs||[]).filter(item=>{
-      const key=String(item.pertanyaan||'').trim().toLowerCase();
-      if(!key||seen.has(key))return false;
-      seen.add(key);
-      return true;
-    });
-    cacheUsers=users||[];
-    cacheAttempts=Object.fromEntries((atts||[]).map(a=>[a.nim,a]));
-  }catch(err){
-    $('#rankSummary').textContent=`Gagal memuat Supabase: ${err.message}`;
-  }
+async function refreshAll(){
+  renderNav();
+  await Promise.all([loadQuestions(),loadParticipants()]);
   renderQuiz();
   renderRanking();
-  if(isAdmin()){renderAdminSoal();renderAdminPeserta()}
+  if(currentUser?.role==='admin'){
+    renderAdminSoal();
+    renderAdminPeserta();
+  }
 }
 
-async function syncAll(){
-  renderAuth();
-  await loadRemoteData();
-}
-syncAll();
-
-  const devLb = document.getElementById('devLightbox');
-const devLbImg = document.getElementById('devLbImg');
-const devLbCap = document.getElementById('devLbCaption');
-const devLbClose = document.getElementById('devLbClose');
-
-document.querySelectorAll('.dev-avatar[data-preview]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const img = btn.querySelector('img');
-    if (!img || !img.complete || img.naturalWidth === 0) return;
-    devLbImg.src = btn.dataset.preview;
-    devLbImg.alt = `Foto ${btn.dataset.caption}`;
-    devLbCap.textContent = btn.dataset.caption;
-    devLb.classList.add('on');
-  });
-});
-
-function closeDevLb() {
-  devLb.classList.remove('on');
-  devLbImg.src = '';
-}
-devLbClose.addEventListener('click', closeDevLb);
-devLb.addEventListener('click', e => { if (e.target === devLb) closeDevLb(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && devLb.classList.contains('on')) closeDevLb(); });
-(()=>{
-const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const root=document.documentElement,D='[data-theme=dark]';
-
-document.head.insertAdjacentHTML('beforeend',`<style>
-${D}{--navy:#E8ECFF;--w:#151B36;--mist:#222B4D;color-scheme:dark}
-${D} :is(.tick,#sim,#admin,.c4,.rt th){background:#080C1D;color:#fff}
-${D} .hero,${D} #tryout{background:#0F1533}
-${D} :is(.nav-btn:not(.out,.danger,.ok),.ck[aria-pressed=true],.q-opt.selected,.rt tr.me,#kamus .row:hover,.tabs button[aria-pressed=true],.admin-tabs button[aria-pressed=true],.m-tabs button[aria-pressed=true],.r1 .badge,.r2 .badge,.r3 .badge,.dev-avatar:not(.alt),.dev-links a:hover,.dev-lb-close,.c1){color:#101B4F}
-${D} .ck[aria-pressed=true] b{color:#fff;background:#101B4F}
-input:not([type=radio],[type=checkbox],[type=range]),select,textarea{background:var(--w);color:var(--navy)}
-#prog{position:fixed;top:0;left:0;height:5px;background:var(--red);z-index:40}
-.tool{width:38px;height:38px;border:2.5px solid var(--navy);border-radius:50%;background:var(--w);font-weight:800;flex:none}
-#top{position:fixed;right:18px;bottom:18px;z-index:30}
-#menu{display:none}
-nav .wrap{height:auto;min-height:64px;padding-block:8px;padding-inline:clamp(12px,3vw,24px);gap:clamp(8px,1.5vw,16px)}
-nav ul{display:flex;gap:clamp(10px,1.4vw,20px)}
-nav.ringkas ul{display:none}
-nav.ringkas #menu{display:block}
-nav.ringkas #navAuth{margin-left:0}
-nav.ringkas .logo{margin-right:auto}
-nav.ringkas ul.open{display:flex;position:absolute;top:100%;left:0;right:0;max-height:70vh;overflow-y:auto;flex-direction:column;align-items:stretch;background:var(--w);padding:12px 20px;border-bottom:3px solid var(--navy)}
-nav.ringkas ul a{display:block;padding:10px 0}
-.x{border-top:3px solid var(--navy)}
-.x textarea{width:100%;min-height:120px;padding:14px;border:3px solid var(--navy);border-radius:14px;font:inherit;margin-bottom:14px}
-.row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.x input[type=range]{width:100%;margin-bottom:14px;accent-color:var(--red)}
-#radar{width:100%;max-width:380px;justify-self:center;fill:currentColor;font-size:12px}
-.x details{border-bottom:3px solid var(--navy);padding:16px 0}
-.x summary{font-weight:600;cursor:pointer}
-#cari{padding:9px 14px;border:2.5px solid var(--navy);border-radius:99px;font:inherit}
-@media(max-width:700px){.two{grid-template-columns:1fr}.nav-user{display:none}.logo{font-size:.95rem}}
-@media(max-width:420px){.logo{font-size:0}.nav-btn{padding:6px 10px;font-size:.8rem}}
-</style>`);
-
-const sec=(id,h,p,isi)=>`<section class="x" id="${id}"><div class="wrap"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="card">${isi}</div></div></section>`;
-q('#tryout').insertAdjacentHTML('beforebegin',
-sec('cek','Cek pesan mencurigakan','Tempel pesan dari grup. Alat ini hanya mengenali ciri tulisan yang patut dicurigai, bukan memastikan benar atau salahnya.',
-`<textarea id="pesan" aria-label="Pesan yang diperiksa" placeholder="Tempel pesan di sini"></textarea><button class="btn" id="periksa">Periksa pesan</button><div id="hasil" class="row2" aria-live="polite"></div>`)+
-sec('game','Sebar atau tahan?','Delapan situasi. Kumpulkan jawaban benar beruntun.',
-`<p id="skorG"></p><h3 id="soalG" style="margin:14px 0"></h3><div class="row2"><button class="btn" data-j="1">Sebar</button><button class="btn o" data-j="0">Tahan</button></div><p id="infoG" class="row2" aria-live="polite"></p>`)+
-sec('refleksi','Cermin lima sila','Geser sesuai kebiasaanmu: 1 berarti jarang, 5 berarti selalu.',
-`<div class="two"><div id="geser"></div><svg id="radar" viewBox="0 0 300 280" role="img" aria-label="Grafik radar lima sila"></svg></div><p id="saran" class="row2"></p>`)+
-sec('faq','Pertanyaan yang sering muncul','Buka pertanyaan untuk melihat jawabannya.',
-[['Bagaimana mengecek sebuah berita?','Cari sumber aslinya, lihat tanggalnya, bandingkan dengan media tepercaya, atau cek di turnbackhoax.id.'],['Apa itu deepfake?','Gambar, video, atau suara buatan AI yang meniru orang sungguhan.'],['Apa yang dilakukan jika dirundung daring?','Simpan bukti, blokir dan laporkan akunnya, lalu ceritakan kepada orang yang kamu percaya.'],['Apa itu doxing?','Menyebarkan data pribadi seseorang tanpa izin.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')));
-
-(()=>{
-const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
-const set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const root=document.documentElement,D='[data-theme=dark]';
-
-document.head.insertAdjacentHTML('beforeend',`<style>
-${D}{--navy:#E8ECFF;--w:#151B36;--mist:#222B4D;color-scheme:dark}
-${D} :is(.tick,#sim,#admin,.c4,.rt th){background:#080C1D;color:#fff}
-${D} .hero,${D} #tryout{background:#0F1533}
-${D} :is(.nav-btn:not(.out,.danger,.ok),.ck[aria-pressed=true],.q-opt.selected,.rt tr.me,#kamus .row:hover,.tabs button[aria-pressed=true],.admin-tabs button[aria-pressed=true],.m-tabs button[aria-pressed=true],.r1 .badge,.r2 .badge,.r3 .badge,.dev-avatar:not(.alt),.dev-links a:hover,.dev-lb-close,.c1){color:#101B4F}
-${D} .ck[aria-pressed=true] b{color:#fff;background:#101B4F}
-input:not([type=radio],[type=checkbox],[type=range]),select,textarea{background:var(--w);color:var(--navy)}
-#prog{position:fixed;top:0;left:0;height:5px;background:var(--red);z-index:40}
-.tool{width:38px;height:38px;border:2.5px solid var(--navy);border-radius:50%;background:var(--w);font-weight:800;flex:none}
-#top{position:fixed;right:18px;bottom:18px;z-index:30}
-#menu{display:none}
-nav .wrap{height:auto;min-height:64px;padding-block:8px;padding-inline:clamp(12px,3vw,24px);gap:clamp(8px,1.5vw,16px)}
-nav ul{display:flex;gap:clamp(10px,1.4vw,20px)}
-nav.ringkas ul{display:none}
-nav.ringkas #menu{display:block}
-nav.ringkas #navAuth{margin-left:0}
-nav.ringkas .logo{margin-right:auto}
-nav.ringkas ul.open{display:flex;position:absolute;top:100%;left:0;right:0;max-height:70vh;overflow-y:auto;flex-direction:column;align-items:stretch;background:var(--w);padding:12px 20px;border-bottom:3px solid var(--navy)}
-nav.ringkas ul a{display:block;padding:10px 0}
-.x{border-top:3px solid var(--navy)}
-.x textarea{width:100%;min-height:120px;padding:14px;border:3px solid var(--navy);border-radius:14px;font:inherit;margin-bottom:14px}
-.row2{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.x input[type=range]{width:100%;margin-bottom:14px;accent-color:var(--red)}
-#radar{width:100%;max-width:380px;justify-self:center;fill:currentColor;font-size:12px}
-.x details{border-bottom:3px solid var(--navy);padding:16px 0}
-.x summary{font-weight:600;cursor:pointer}
-#cari{padding:9px 14px;border:2.5px solid var(--navy);border-radius:99px;font:inherit}
-@media(max-width:700px){.two{grid-template-columns:1fr}.nav-user{display:none}.logo{font-size:.95rem}}
-@media(max-width:420px){.logo{font-size:0}.nav-btn{padding:6px 10px;font-size:.8rem}}
-</style>`);
-
-const sec=(id,h,p,isi)=>`<section class="x" id="${id}"><div class="wrap"><div class="sh"><h2>${h}</h2><p>${p}</p></div><div class="card">${isi}</div></div></section>`;
-q('#tryout').insertAdjacentHTML('beforebegin',
-sec('cek','Cek pesan mencurigakan','Tempel pesan dari grup. Alat ini hanya mengenali ciri tulisan yang patut dicurigai, bukan memastikan benar atau salahnya.',
-`<textarea id="pesan" aria-label="Pesan yang diperiksa" placeholder="Tempel pesan di sini"></textarea><button class="btn" id="periksa">Periksa pesan</button><div id="hasil" class="row2" aria-live="polite"></div>`)+
-sec('game','Sebar atau tahan?','Delapan situasi. Kumpulkan jawaban benar beruntun.',
-`<p id="skorG"></p><h3 id="soalG" style="margin:14px 0"></h3><div class="row2"><button class="btn" data-j="1">Sebar</button><button class="btn o" data-j="0">Tahan</button></div><p id="infoG" class="row2" aria-live="polite"></p>`)+
-sec('refleksi','Cermin lima sila','Geser sesuai kebiasaanmu: 1 berarti jarang, 5 berarti selalu.',
-`<div class="two"><div id="geser"></div><svg id="radar" viewBox="0 0 300 280" role="img" aria-label="Grafik radar lima sila"></svg></div><p id="saran" class="row2"></p>`)+
-sec('faq','Pertanyaan yang sering muncul','Buka pertanyaan untuk melihat jawabannya.',
-[['Bagaimana mengecek sebuah berita?','Cari sumber aslinya, lihat tanggalnya, bandingkan dengan media tepercaya, atau cek di turnbackhoax.id.'],['Apa itu deepfake?','Gambar, video, atau suara buatan AI yang meniru orang sungguhan.'],['Apa yang dilakukan jika dirundung daring?','Simpan bukti, blokir dan laporkan akunnya, lalu ceritakan kepada orang yang kamu percaya.'],['Apa itu doxing?','Menyebarkan data pribadi seseorang tanpa izin.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')));
-
-// navigasi, tema, ukuran huruf
-const ul=q('nav ul');
-ul.insertAdjacentHTML('afterbegin','<li><a href="#cek">Latihan</a></li>');
-q('#navAuth').insertAdjacentHTML('beforebegin','<button class="tool" id="tema" aria-label="Ganti mode gelap">◐</button><button class="tool" id="menu" aria-label="Buka menu">☰</button>');
-document.body.insertAdjacentHTML('beforeend','<div id="prog"></div><button class="tool" id="top" aria-label="Kembali ke atas">↑</button>');
-const tema=t=>{root.dataset.theme=t;set('pd_tema',t)};
-tema(get('pd_tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-q('#tema').onclick=()=>tema(root.dataset.theme=='dark'?'light':'dark');
-const nav=q('nav'),isi=q('nav .wrap'),menu=q('#menu');
-const tutup=()=>{ul.classList.remove('open');menu.setAttribute('aria-expanded',false)};
-const pas=()=>{tutup();nav.classList.remove('ringkas');if(isi.scrollWidth>isi.clientWidth)nav.classList.add('ringkas')};
-menu.onclick=()=>menu.setAttribute('aria-expanded',ul.classList.toggle('open'));
-ul.onclick=tutup;
-addEventListener('keydown',e=>{if(e.key=='Escape')tutup()});
-addEventListener('click',e=>{if(!nav.contains(e.target))tutup()});
-addEventListener('resize',pas);
-new MutationObserver(pas).observe(q('#navAuth'),{childList:true});
-new MutationObserver(pas).observe(q('#navAdminItem'),{attributes:true});
-document.fonts.ready.then(pas);pas();
-q('#top').onclick=()=>scrollTo({top:0});
-addEventListener('scroll',()=>q('#prog').style.width=scrollY/(root.scrollHeight-innerHeight)*100+'%');
-
-// cek pesan
-q('#periksa').onclick=()=>{
-  const t=q('#pesan').value.trim();
-  if(!t){q('#hasil').textContent='Tempel dulu pesannya.';return}
-  const f=[[/sebarkan|viralkan|bagikan|forward/i,'mendesak untuk disebarkan'],[/!{2,}/,'tanda seru berlebihan'],[/[A-Z]{5,}/,'huruf kapital berlebihan'],[/katanya|info dari grup|konon/i,'sumber tidak jelas'],[/hadiah|gratis|menang|transfer|klik/i,'iming-iming atau ajakan bertindak']].filter(x=>x[0].test(t)).map(x=>x[1]);
-  q('#hasil').textContent=f.length?`Ditemukan ${f.length} ciri: ${f.join(', ')}. Tahan dan cek sumbernya.`:'Tidak ada ciri umum yang terdeteksi. Ini belum berarti pesannya benar.';
-};
-
-// game
-const G=[['Pesan berantai tanpa sumber menyuruhmu segera meneruskan.',0,'Desakan tanpa sumber adalah tanda bahaya.'],['Pengumuman libur dari situs resmi kampus, tanggalnya sesuai.',1,'Sumber resmi dan masih berlaku.'],['Foto KTP seseorang yang sedang viral.',0,'Itu data pribadi.'],['Karya teman, dengan izin dan kredit.',1,'Haknya dihargai.'],['Video tokoh berkata aneh, gerak bibirnya janggal.',0,'Bisa jadi deepfake.'],['Info donor darah dari akun resmi PMI, masih berlaku.',1,'Bermanfaat dan jelas sumbernya.'],['Meme yang mengejek fisik teman sekelas.',0,'Itu perundungan.'],['Tautan film bajakan gratis.',0,'Merugikan kreator.']];
-let i=0,benar=0,beruntun=0;
-const soal=()=>{q('#soalG').textContent=i<G.length?G[i][0]:`Selesai. Benar ${benar} dari ${G.length}.`;q('#skorG').textContent=`Beruntun: ${beruntun}`;all('#game [data-j]').forEach(b=>b.textContent=i<G.length?(b.dataset.j==1?'Sebar':'Tahan'):'Main lagi')};
-all('#game [data-j]').forEach(b=>b.onclick=()=>{
-  if(i>=G.length){i=benar=beruntun=0;q('#infoG').textContent='';return soal()}
-  const ok=+b.dataset.j===G[i][1];benar+=ok;beruntun=ok?beruntun+1:0;
-  q('#infoG').textContent=(ok?'Tepat. ':'Kurang tepat. ')+G[i][2];i++;soal();
-});
-soal();
-
-// radar
-const S=['Toleransi','Empati','Persatuan','Musyawarah','Keadilan'];
-q('#geser').innerHTML=S.map((s,n)=>`<label>Sila ${n+1}: ${s}<input type="range" min="1" max="5" value="3"></label>`).join('');
-const titik=(n,r)=>{const a=n*1.2566-1.5708;return[150+r*Math.cos(a),145+r*Math.sin(a)]};
-const gambar=()=>{
-  const v=all('#geser input').map(x=>+x.value),poli=f=>S.map((_,n)=>titik(n,f(n))).join(' ');
-  q('#radar').innerHTML=[20,40,60,80,100].map(r=>`<polygon points="${poli(()=>r)}" fill="none" stroke="currentColor" opacity=".25"/>`).join('')+`<polygon points="${poli(n=>v[n]*20)}" fill="#E4202D" fill-opacity=".45" stroke="#E4202D" stroke-width="3"/>`+S.map((s,n)=>{const[x,y]=titik(n,122);return`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`}).join('');
-  q('#saran').textContent=`Kebiasaan yang bisa kamu latih lebih dulu: ${S[v.indexOf(Math.min(...v))]}.`;
-};
-q('#geser').oninput=gambar;gambar();
-
-// sertifikat janji
-q('#stamp').insertAdjacentHTML('beforeend',' <button class="btn sm" id="unduh">Unduh sertifikat</button>');
-const simpan=(url,nama)=>{const a=document.createElement('a');a.href=url;a.download=nama;a.click()};
-q('#unduh').onclick=()=>{
-  const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');
-  x.fillStyle='#FFC72C';x.fillRect(0,0,1200,800);x.fillStyle='#fff';x.fillRect(40,40,1120,720);
-  x.textAlign='center';x.fillStyle='#101B4F';x.font='bold 54px sans-serif';x.fillText('Janji Netizen Pancasila',600,220);
-  x.fillStyle='#E4202D';x.font='bold 64px sans-serif';x.fillText(q('#nm').textContent,600,390,1000);
-  x.fillStyle='#101B4F';x.font='30px sans-serif';x.fillText('Aku menjaga ruang digital Indonesia tetap jujur dan beradab.',600,520);
-  x.fillText(new Date().toLocaleDateString('id-ID',{dateStyle:'long'}),600,660);
-  simpan(c.toDataURL(),'janji-netizen.png');
-};
-
-// ranking: cari dan unduh CSV
-q('.rank-tools').insertAdjacentHTML('beforeend','<input id="cari" placeholder="Cari nama, NIM, kelas" aria-label="Cari peserta"><button class="nav-btn" id="csv">Unduh CSV</button>');
-const saring=()=>{const k=q('#cari').value.toLowerCase();all('#rankBody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(k))};
-q('#cari').oninput=saring;new MutationObserver(saring).observe(q('#rankBody'),{childList:true});
-q('#csv').onclick=()=>{
-  const sel=v=>`"${String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;
-  const rows=[['Rank','Nama','NIM','Kelas','Skor'],...buildRankList().map((s,n)=>[n+1,s.nama,s.nim,s.kelas,s.skor])];
-  simpan('data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+rows.map(r=>r.map(sel).join(',')).join('\n')),'ranking.csv');
-};
-
-// progres kuis
-q('#quizForm').insertAdjacentHTML('beforebegin','<p id="terjawab" class="lock-note"></p>');
-const hitung=()=>q('#terjawab').textContent=`Terjawab ${all('#quizForm input:checked').length} dari ${all('#quizForm .q-item').length} soal`;
-q('#quizForm').addEventListener('change',hitung);
-new MutationObserver(hitung).observe(q('#quizForm'),{childList:true});hitung();
-})();
+currentUser=getSession();
+refreshAll();
 </script>
 </body>
 </html>
