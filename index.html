@@ -663,6 +663,20 @@ function showToast(msg){
   toastTimer=setTimeout(()=>t.classList.remove('on'),2400);
 }
 
+function escHtml(v){
+  return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function normNim(v){
+  return String(v??'').trim();
+}
+
+function normKelas(v){
+  const s=String(v??'').trim();
+  if(!s||s==='-')return '-';
+  return s.toUpperCase().replace(/\s+/g,' ').replace(/^TRPL(\d+[A-Z])$/,'TRPL $1');
+}
+
 // Ticker
 const ticks=['Hoaks','Deepfake','Doxing','Cyberbullying','Ujaran kebencian','Buzzer','Klikbait','Adu domba'];
 $('#tk').innerHTML=[...ticks,...ticks].map(t=>`<span>${t}</span>`).join('');
@@ -880,36 +894,76 @@ function mapQuestion(row){
   };
 }
 
-function mapAttempt(row,userMap){
-  const uid=row.user_id??row.mahasiswa_id??row.id;
-  const u=userMap.get(String(uid))||{};
+function findMatchedUser(row,userById,userByNim){
+  const uid=row.user_id??row.mahasiswa_id??row.student_id??null;
+  const nimRaw=normNim(row.nim??row.mahasiswa_nim??'');
+  if(uid!=null&&userById.has(String(uid)))return userById.get(String(uid));
+  if(nimRaw&&userByNim.has(nimRaw))return userByNim.get(nimRaw);
+  return null;
+}
+
+function mapAttempt(row,userById,userByNim){
+  const u=findMatchedUser(row,userById,userByNim)||{};
+  const nim=normNim(u.nim??row.nim??row.mahasiswa_nim??row.id??'-')||'-';
+  const nama=String(u.nama??row.nama??`Mahasiswa ${nim}`).trim();
+  const kelas=normKelas(u.kelas??row.kelas??'-');
   return {
     id:row.id,
-    user_id:uid,
-    nama:row.nama??u.nama??`Mahasiswa ${row.nim??uid??''}`.trim(),
-    nim:row.nim??u.nim??uid??'-',
-    kelas:row.kelas??u.kelas??'-',
+    user_id:row.user_id??row.mahasiswa_id??u.id??null,
+    nama,
+    nim,
+    kelas,
     percobaan:Number(row.percobaan??row.attempts??1),
     skor:Number(row.skor??row.score??0)
   };
+}
+
+async function lookupUserByNim(nim){
+  const clean=normNim(nim);
+  if(!clean)return null;
+  try{
+    const rows=await supaFetch(`${SB_TABLES.users}?nim=eq.${encodeURIComponent(clean)}&select=id,nama,nim,kelas&limit=1`);
+    return Array.isArray(rows)&&rows.length?rows[0]:null;
+  }catch{
+    return null;
+  }
 }
 
 async function syncRemote(notify=false){
   try{
     const [qRows,uRows,aRows]=await Promise.all([
       supaFetch(`${SB_TABLES.questions}?select=*&order=id.asc`),
-      supaFetch(`${SB_TABLES.users}?select=*`),
+      supaFetch(`${SB_TABLES.users}?select=id,nama,nim,kelas`),
       supaFetch(`${SB_TABLES.attempts}?select=*`)
     ]);
     if(Array.isArray(qRows)&&qRows.length){
       soalList=qRows.map(mapQuestion);
       localStorage.setItem(K_SOAL,JSON.stringify(soalList));
     }
-    const userMap=new Map((Array.isArray(uRows)?uRows:[]).map(u=>[String(u.id),u]));
+    const users=Array.isArray(uRows)?uRows:[];
+    const userById=new Map(users.filter(u=>u.id!=null).map(u=>[String(u.id),u]));
+    const userByNim=new Map(users.filter(u=>u.nim!=null).map(u=>[normNim(u.nim),u]));
+
     if(Array.isArray(aRows)){
-      rankList=aRows.map(r=>mapAttempt(r,userMap));
+      rankList=aRows.map(r=>mapAttempt(r,userById,userByNim));
       localStorage.setItem(K_RANK,JSON.stringify(rankList));
     }
+
+    if(currentUser&&currentUser.role!=='admin'){
+      const matched=(currentUser.user_id&&userById.get(String(currentUser.user_id)))||userByNim.get(normNim(currentUser.nim));
+      if(matched){
+        currentUser={
+          ...currentUser,
+          user_id:matched.id??currentUser.user_id,
+          nama:String(matched.nama||currentUser.nama).trim(),
+          nim:normNim(matched.nim||currentUser.nim),
+          kelas:normKelas(matched.kelas||currentUser.kelas)
+        };
+        localStorage.setItem(K_CUR,JSON.stringify(currentUser));
+        syncAuthUI();
+      }
+    }
+
     if($('#dbDot'))$('#dbDot').classList.remove('warn');
     if($('#dbStatus'))$('#dbStatus').textContent='Supabase Terhubung';
     if(notify)showToast('Data tersinkronisasi dengan Supabase.');
@@ -924,12 +978,23 @@ $('#syncNowBtn')?.addEventListener('click',()=>syncRemote(true));
 
 async function ensureSupabaseUser(user){
   if(user.role==='admin')return null;
+  const nim=normNim(user.nim);
+  const kelas=normKelas(user.kelas);
   try{
-    const existing=await supaFetch(`${SB_TABLES.users}?nama=eq.${encodeURIComponent(user.nama)}&select=*`);
-    if(Array.isArray(existing)&&existing.length)return existing[0].id;
+    const existing=await lookupUserByNim(nim);
+    if(existing?.id){
+      // Jika nama/kelas di database kosong, lengkapi; jika sudah ada, hormati data database
+      if(!existing.nama&&user.nama){
+        await supaFetch(`${SB_TABLES.users}?id=eq.${encodeURIComponent(existing.id)}`,{
+          method:'PATCH',
+          body:JSON.stringify({nama:user.nama,kelas})
+        });
+      }
+      return existing.id;
+    }
     const created=await supaFetch(`${SB_TABLES.users}`,{
       method:'POST',
-      body:JSON.stringify({nama:user.nama})
+      body:JSON.stringify({nama:user.nama,nim,kelas})
     });
     return created?.[0]?.id??null;
   }catch{
@@ -954,12 +1019,18 @@ $('#tabLogin')?.addEventListener('click',()=>openAuth('login'));
 $('#tabRegister')?.addEventListener('click',()=>openAuth('register'));
 $('#authForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
-  const nim=$('#inNim').value.trim(),kelas=$('#inKelas').value.trim(),nama=$('#inNama').value.trim();
-  if(!nim||!kelas){$('#authErr').textContent='NIM dan Kelas wajib diisi.';return;}
-  if(nim.toLowerCase()===ADMIN_CRED.nim&&kelas.toUpperCase()===ADMIN_CRED.kelas)currentUser={...ADMIN_CRED,role:'admin'};
-  else{
-    if(authMode==='register'&&!nama){$('#authErr').textContent='Nama lengkap wajib diisi.';return;}
-    currentUser={nim,kelas:kelas.toUpperCase(),nama:nama||`Mahasiswa ${nim}`,role:'student'};
+  const nim=normNim($('#inNim').value);
+  const kelas=normKelas($('#inKelas').value);
+  const namaInput=$('#inNama').value.trim();
+  if(!nim||kelas==='-'){$('#authErr').textContent='NIM dan Kelas wajib diisi.';return;}
+  if(nim.toLowerCase()===ADMIN_CRED.nim&&kelas===ADMIN_CRED.kelas){
+    currentUser={...ADMIN_CRED,role:'admin'};
+  }else{
+    if(authMode==='register'&&!namaInput){$('#authErr').textContent='Nama lengkap wajib diisi.';return;}
+    const dbUser=await lookupUserByNim(nim);
+    const resolvedNama=String(dbUser?.nama||namaInput||`Mahasiswa ${nim}`).trim();
+    const resolvedKelas=normKelas(dbUser?.kelas||kelas);
+    currentUser={user_id:dbUser?.id??null,nim,kelas:resolvedKelas,nama:resolvedNama,role:'student'};
     const uid=await ensureSupabaseUser(currentUser);
     if(uid)currentUser.user_id=uid;
   }
@@ -974,7 +1045,7 @@ function syncAuthUI(){
   if($('#toQuiz'))$('#toQuiz').hidden=!currentUser;
   if(currentUser){
     if($('#hudUser'))$('#hudUser').textContent=`${currentUser.nama} (${currentUser.kelas})`;
-    $('#navAuth').innerHTML=`<span class="nav-user">${currentUser.nama} (${currentUser.nim})</span><button class="nav-btn out" id="logoutBtn">Keluar</button>`;
+    $('#navAuth').innerHTML=`<span class="nav-user" title="${escHtml(currentUser.nama)} (${escHtml(currentUser.nim)})">${escHtml(currentUser.nama)} (${escHtml(currentUser.nim)})</span><button class="nav-btn out" id="logoutBtn">Keluar</button>`;
     $('#logoutBtn').onclick=()=>{currentUser=null;localStorage.removeItem(K_CUR);syncAuthUI();showToast('Berhasil keluar.');};
     if($('#toUserInfo'))$('#toUserInfo').textContent=`Mahasiswa: ${currentUser.nama} • ${currentUser.nim} • ${currentUser.kelas}`;
   }else{
@@ -995,8 +1066,7 @@ function getUserAttempt(){
   if(!currentUser)return null;
   return rankList.find(x=>
     (currentUser.user_id&&String(x.user_id)===String(currentUser.user_id))||
-    String(x.nim)===String(currentUser.nim)||
-    String(x.nama).toLowerCase()===String(currentUser.nama).toLowerCase()
+    normNim(x.nim)===normNim(currentUser.nim)
   );
 }
 function renderQuiz(){
@@ -1006,8 +1076,8 @@ function renderQuiz(){
   if($('#submitQuizBtn'))$('#submitQuizBtn').disabled=locked||!soalList.length;
   if($('#quizForm')){
     $('#quizForm').innerHTML=soalList.map((s,idx)=>`
-      <div class="q-item"><h4>${idx+1}. ${s.q}</h4><div class="q-opts">
-        ${s.opts.map((o,oi)=>`<label class="q-opt"><input type="radio" name="q${idx}" value="${oi}" ${locked?'disabled':''}><span>${String.fromCharCode(65+oi)}. ${o}</span></label>`).join('')}
+      <div class="q-item"><h4>${idx+1}. ${escHtml(s.q)}</h4><div class="q-opts">
+        ${s.opts.map((o,oi)=>`<label class="q-opt"><input type="radio" name="q${idx}" value="${oi}" ${locked?'disabled':''}><span>${String.fromCharCode(65+oi)}. ${escHtml(o)}</span></label>`).join('')}
       </div></div>`).join('');
     $('#quizForm').querySelectorAll('.q-opt input').forEach(inp=>inp.addEventListener('change',()=>{
       inp.closest('.q-opts').querySelectorAll('.q-opt').forEach(el=>el.classList.remove('selected'));
@@ -1027,12 +1097,12 @@ $('#submitQuizBtn')?.addEventListener('click',async()=>{
   const skor=Math.round((benar/soalList.length)*100);
   const uid=currentUser.user_id||await ensureSupabaseUser(currentUser);
   const entry={user_id:uid,nama:currentUser.nama,nim:currentUser.nim,kelas:currentUser.kelas,percobaan:1,skor};
-  rankList=[...rankList.filter(x=>String(x.nim)!==String(entry.nim)&&String(x.nama).toLowerCase()!==String(entry.nama).toLowerCase()),entry];
+  rankList=[...rankList.filter(x=>normNim(x.nim)!==normNim(entry.nim)),entry];
   localStorage.setItem(K_RANK,JSON.stringify(rankList));
   try{
     await supaFetch(`${SB_TABLES.attempts}`,{
       method:'POST',
-      body:JSON.stringify(uid?{user_id:uid,skor,percobaan:1}:{skor,percobaan:1})
+      body:JSON.stringify(uid?{user_id:uid,nim:currentUser.nim,skor,percobaan:1}:{nim:currentUser.nim,skor,percobaan:1})
     });
   }catch{}
   $('#resScore').textContent=`Skor: ${skor}`;
@@ -1048,15 +1118,15 @@ $('#rankSearch')?.addEventListener('input',e=>{rQuery=e.target.value.trim().toLo
 $('#rankClassFilter')?.addEventListener('change',e=>{rClass=e.target.value;renderRanking();});
 function renderClassChart(){
   const groups={};
-  rankList.forEach(x=>{const k=x.kelas||'LAIN';groups[k]=groups[k]||[];groups[k].push(+x.skor||0);});
+  rankList.forEach(x=>{const k=normKelas(x.kelas);groups[k]=groups[k]||[];groups[k].push(+x.skor||0);});
   const sel=$('#rankClassFilter');
   if(sel){
     const prev=sel.value;
-    sel.innerHTML='<option value="ALL">Semua Kelas</option>'+Object.keys(groups).sort().map(k=>`<option value="${k}">${k}</option>`).join('');
+    sel.innerHTML='<option value="ALL">Semua Kelas</option>'+Object.keys(groups).sort().map(k=>`<option value="${escHtml(k)}">${escHtml(k)}</option>`).join('');
     if([...sel.options].some(o=>o.value===prev))sel.value=prev;
   }
   const rows=Object.entries(groups).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]);
-  if($('#classChart'))$('#classChart').innerHTML=rows.map(([k,avg])=>`<div class="cbar"><span>${k}</span><div style="background:var(--mist);border-radius:999px;overflow:hidden"><i style="width:${avg}%"></i></div><span>${avg}</span></div>`).join('')||'<span style="opacity:.7">Belum ada data kelas.</span>';
+  if($('#classChart'))$('#classChart').innerHTML=rows.map(([k,avg])=>`<div class="cbar"><span>${escHtml(k)}</span><div style="background:var(--mist);border-radius:999px;overflow:hidden"><i style="width:${avg}%"></i></div><span>${avg}</span></div>`).join('')||'<span style="opacity:.7">Belum ada data kelas.</span>';
 }
 function renderRanking(){
   renderClassChart();
@@ -1066,16 +1136,19 @@ function renderRanking(){
   if($('#kpiTop'))$('#kpiTop').textContent=scores.length?String(Math.max(...scores)):'0';
 
   const sorted=[...rankList].sort((a,b)=>(b.skor||0)-(a.skor||0));
-  const filtered=sorted.filter(x=>(rClass==='ALL'||x.kelas===rClass)&&(!rQuery||(x.nama+x.nim+x.kelas).toLowerCase().includes(rQuery)));
+  const filtered=sorted.filter(x=>(rClass==='ALL'||normKelas(x.kelas)===rClass)&&(!rQuery||(x.nama+x.nim+x.kelas).toLowerCase().includes(rQuery)));
   if($('#rankSummary'))$('#rankSummary').textContent=`${filtered.length} dari ${sorted.length} peserta`;
   if($('#rankBody'))$('#rankBody').innerHTML=filtered.map((x,i)=>{
-    const me=currentUser&&(String(x.nim)===String(currentUser.nim)||String(x.nama).toLowerCase()===String(currentUser.nama).toLowerCase());
+    const me=currentUser&&(
+      (currentUser.user_id&&String(x.user_id)===String(currentUser.user_id))||
+      normNim(x.nim)===normNim(currentUser.nim)
+    );
     const rc=i<3?`r${i+1}`:'';
-    return `<tr class="${rc} ${me?'me':''}"><td><span class="badge">${i+1}</span></td><td>${x.nama}</td><td>${x.nim}</td><td>${x.kelas}</td><td><span class="pill-muted">${x.percobaan>=1?'Selesai':'Belum'}</span></td><td><span class="pill-score">${x.skor}</span></td></tr>`;
+    return `<tr class="${rc} ${me?'me':''}"><td><span class="badge">${i+1}</span></td><td>${escHtml(x.nama)}</td><td>${escHtml(x.nim)}</td><td>${escHtml(normKelas(x.kelas))}</td><td><span class="pill-muted">${x.percobaan>=1?'Selesai':'Belum'}</span></td><td><span class="pill-score">${x.skor}</span></td></tr>`;
   }).join('')||'<tr><td colspan="6">Belum ada data ranking.</td></tr>';
 }
 $('#exportCsvBtn')?.addEventListener('click',()=>{
-  const rows=[['Rank','Nama','NIM','Kelas','Percobaan','Skor'],...[...rankList].sort((a,b)=>b.skor-a.skor).map((x,i)=>[i+1,x.nama,x.nim,x.kelas,x.percobaan,x.skor])];
+  const rows=[['Rank','Nama','NIM','Kelas','Percobaan','Skor'],...[...rankList].sort((a,b)=>b.skor-a.skor).map((x,i)=>[i+1,x.nama,x.nim,normKelas(x.kelas),x.percobaan,x.skor])];
   const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ranking-pancasila-digital.csv';a.click();
   showToast('CSV ranking diunduh.');
@@ -1092,11 +1165,11 @@ $('#admTabPeserta')?.addEventListener('click',()=>{
 });
 function renderAdmin(){
   if($('#soalCrudList'))$('#soalCrudList').innerHTML=soalList.map(s=>`
-    <div class="q-crud-row"><div><strong>${s.q}</strong><small>Kunci: ${String.fromCharCode(65+ +s.ans)} • ${s.opts.join(' | ')}</small></div>
+    <div class="q-crud-row"><div><strong>${escHtml(s.q)}</strong><small>Kunci: ${String.fromCharCode(65+ +s.ans)} • ${s.opts.map(escHtml).join(' | ')}</small></div>
     <div class="act-grp"><button class="nav-btn out" type="button" onclick="editSoal(${s.id})">Edit</button><button class="nav-btn danger" type="button" onclick="hapusSoal(${s.id})">Hapus</button></div></div>`).join('');
   if($('#adminPesertaBody'))$('#adminPesertaBody').innerHTML=rankList.map(x=>`
-    <tr><td>${x.nama}</td><td>${x.nim}</td><td>${x.kelas}</td><td>${x.percobaan}</td><td>${x.skor}</td>
-    <td><button class="nav-btn ok" type="button" onclick="resetPeserta('${x.nim}')">Reset 1x</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada peserta.</td></tr>';
+    <tr><td>${escHtml(x.nama)}</td><td>${escHtml(x.nim)}</td><td>${escHtml(normKelas(x.kelas))}</td><td>${x.percobaan}</td><td>${x.skor}</td>
+    <td><button class="nav-btn ok" type="button" onclick="resetPeserta('${escHtml(x.nim)}')">Reset 1x</button></td></tr>`).join('')||'<tr><td colspan="6">Belum ada peserta.</td></tr>';
 }
 window.editSoal=id=>{
   const s=soalList.find(x=>x.id===id);if(!s)return;
@@ -1112,8 +1185,8 @@ window.hapusSoal=async id=>{
   renderQuiz();renderAdmin();showToast('Soal dihapus.');
 };
 window.resetPeserta=async nim=>{
-  const target=rankList.find(x=>String(x.nim)===String(nim));
-  rankList=rankList.map(x=>String(x.nim)===String(nim)?{...x,percobaan:0,skor:0}:x);
+  const target=rankList.find(x=>normNim(x.nim)===normNim(nim));
+  rankList=rankList.map(x=>normNim(x.nim)===normNim(nim)?{...x,percobaan:0,skor:0}:x);
   localStorage.setItem(K_RANK,JSON.stringify(rankList));
   if(target?.id){
     try{await supaFetch(`${SB_TABLES.attempts}?id=eq.${encodeURIComponent(target.id)}`,{method:'PATCH',body:JSON.stringify({percobaan:0,skor:0})});}catch{}
