@@ -998,6 +998,156 @@ function closeDevLb() {
 devLbClose.addEventListener('click', closeDevLb);
 devLb.addEventListener('click', e => { if (e.target === devLb) closeDevLb(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && devLb.classList.contains('on')) closeDevLb(); });
+
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+// Supabase REST config (tanpa trailing /rest/v1 agar tidak dobel)
+const SUPABASE_URL='https://pdhllsbshmgdiaeuvypt.supabase.co';
+const SUPABASE_KEY='sb_publishable_e1YqvujiGeLaoI9ST_FboQ_r8ZLm8Sb';
+const ADMIN_CRED={nim:'admin',kelas:'ADMIN',nama:'Administrator'};
+const K_CUR='pd_cur_supa_v1';
+
+// Ticker
+const ticks=['Hoaks','Deepfake','Doxing','Cyberbullying','Ujaran kebencian','Buzzer','Klikbait','Adu domba'];
+$('#tk').innerHTML=[...ticks,...ticks].map(t=>`<span>${t}</span>`).join('');
+
+// Hero gate
+const shareBtn=$('#shareBtn'),gate=$('#gate'),verdict=$('#verdict');
+shareBtn.addEventListener('click',()=>{
+  const open=!gate.hidden;
+  gate.hidden=open;
+  shareBtn.setAttribute('aria-expanded',String(!open));
+});
+gate.addEventListener('change',()=>{
+  const n=$$('#gate input:checked').length;
+  verdict.classList.toggle('ok',n===3);
+  verdict.textContent=n===3
+    ?'Lolos saringan. Boleh dibagikan dengan konteks jelas.'
+    :`Baru ${n}/3 terpenuhi. Tahan dulu sebelum meneruskan.`;
+});
+
+// Lima Sila bands
+const SILA=[
+  {n:'01',c:'c1',t:'Ketuhanan Yang Maha Esa',e:'Menghormati keyakinan orang lain di ruang digital.',a:'Tidak mengolok ibadah atau simbol agama.',b:'Perdebatan teologis yang memicu persekusi.',d:'Mute/blokir akun provokatif; jaga adab.'},
+  {n:'02',c:'c2',t:'Kemanusiaan yang Adil dan Beradab',e:'Empati pada manusia di balik setiap avatar.',a:'Menolak doxing, cyberbullying, dan body shaming.',b:'Menertawakan tragedi atau aib pribadi.',d:'Laporkan konten merendahkan martabat.'},
+  {n:'03',c:'c3',t:'Persatuan Indonesia',e:'Menjaga kohesi sosial di tengah algoritma polarisasi.',a:'Memeriksa konteks sebelum menyebar isu SARA.',b:'Hoaks terjemahan atau potongan video menyesatkan.',d:'Sertakan klarifikasi dari sumber kredibel.'},
+  {n:'04',c:'c4',t:'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan',e:'Diskusi berbasis nalar, bukan intimidasi massa.',a:'Mengkritik kebijakan dengan data, bukan buzzer.',b:'Serangan terkoordinasi untuk membungkam opini.',d:'Ajak diskusi sehat atau beri ruang klarifikasi.'},
+  {n:'05',c:'c5',t:'Keadilan Sosial bagi Seluruh Rakyat Indonesia',e:'Akses informasi adil dan menghargai karya.',a:'Mencantumkan kredit kreator dan lisensi.',b:'Membajak karya atau monopoli klaim.',d:'Tautkan sumber asli saat membagikan ulang.'}
+];
+$('#bands').innerHTML=SILA.map((s,i)=>`
+<div class="band ${s.c}" id="b${i}">
+  <button class="bh" aria-expanded="false" aria-controls="p${i}">
+    <span class="num">${s.n}</span>
+    <span class="bt"><b>${s.t}</b><em>${s.e}</em></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="bp" id="p${i}"><div><div class="bi">
+    <div><h4>Mengapa penting</h4><p>${s.a}</p></div>
+    <div><h4>Wujud di medsos</h4><p>${s.b}</p></div>
+    <div><h4>Aksi hari ini</h4><p>${s.d}</p></div>
+  </div></div></div>
+</div>`).join('');
+$$('.bh').forEach(btn=>btn.addEventListener('click',()=>{
+  const band=btn.closest('.band');
+  const open=band.classList.toggle('open');
+  btn.setAttribute('aria-expanded',String(open));
+}));
+
+// Janji Netizen
+const cks=$$('.ck'),bar=$('#bar'),stamp=$('#stamp'),nm=$('#nm'),nameIn=$('#nameIn');
+cks.forEach(btn=>btn.addEventListener('click',()=>{
+  btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));
+  const count=cks.filter(b=>b.getAttribute('aria-pressed')==='true').length;
+  bar.style.width=`${(count/cks.length)*100}%`;
+  stamp.classList.toggle('on',count===cks.length);
+}));
+nameIn?.addEventListener('input',()=>{nm.textContent=nameIn.value.trim()||'netizen';});
+
+// Simulasi
+const SIM=[
+  {label:'Isu Kampus',author:'@info_kampus',body:'Katanya UKT naik 200% minggu depan, aksi sekarang!',raw:{panic:90,empathy:15,insight:'Kepanikan naik tanpa rujukan surat keputusan.'},filter:{panic:20,empathy:85,insight:'Menunggu rilis resmi BEM/rektorat menurunkan tensi.'},cRaw:['Gas turun!','Hoaks nih?'],cFilt:['Cek pengumuman resmi dulu ya.','Sumbernya belum ada.']},
+  {label:'Karya Kreator',author:'@desain_lokal',body:'Reupload poster tanpa watermark, bagus buat konten.',raw:{panic:30,empathy:25,insight:'Risiko pelanggaran hak cipta dan hilangnya kredit.'},filter:{panic:10,empathy:92,insight:'Kreator terbantu lewat atribusi dan tautan asli.'},cRaw:['Comot min','Mantap'],cFilt:['Cantumkan kredit @pembuatnya ya.','Izin dulu kalau mau dipakai.']}
+];
+let simIdx=0,simFilter=false;
+const tabsEl=$('#tabs'),sw=$('#sw'),metersEl=$('#meters'),feedEl=$('#feed');
+function renderSim(){
+  const item=SIM[simIdx],st=simFilter?item.filter:item.raw,cms=simFilter?item.cFilt:item.cRaw;
+  tabsEl.innerHTML=SIM.map((x,i)=>`<button type="button" aria-pressed="${i===simIdx}" data-i="${i}">${x.label}</button>`).join('');
+  tabsEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{simIdx=+b.dataset.i;renderSim();});
+  sw.setAttribute('aria-pressed',String(simFilter));
+  $('#swT').textContent=simFilter?'Mode saringan Pancasila':'Mode impulsif';
+  $('#swD').textContent=simFilter?'Konteks, empati, dan kredit diutamakan.':'Langsung bagikan dan komentar.';
+  metersEl.innerHTML=[['Kepanikan / Gesekan',st.panic,'var(--red)'],['Empati & Kejelasan',st.empathy,'var(--leaf)']].map(([l,v,col])=>`
+    <div class="mt"><div><span>${l}</span><b>${v}%</b></div><div class="tk"><i style="width:${v}%;background:${col}"></i></div></div>`).join('');
+  $('#insight').textContent=st.insight;
+  $('#au').textContent=item.author;
+  $('#pb').textContent=item.body;
+  feedEl.classList.toggle('ok',simFilter);
+  $('#cms').innerHTML=cms.map(c=>`<div class="cm"><b>${simFilter?'Saring':'Netizen'}:</b> ${c}</div>`).join('');
+}
+sw.addEventListener('click',()=>{simFilter=!simFilter;renderSim();});
+renderSim();
+
+// Developer lightbox
+const lb=$('#devLightbox'),lbImg=$('#devLbImg'),lbCap=$('#devLbCaption');
+$$('[data-preview]').forEach(btn=>btn.addEventListener('click',()=>{
+  lbImg.src=btn.dataset.preview;
+  lbImg.alt=btn.dataset.caption;
+  lbCap.textContent=btn.dataset.caption;
+  lb.classList.add('on');
+}));
+$('#devLbClose').addEventListener('click',()=>lb.classList.remove('on'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on');});
+
+// Auth modal & Supabase helper (ganti/lengkapi sesuai nama tabelmu di Supabase)
+let currentUser=JSON.parse(localStorage.getItem(K_CUR)||'null');
+let authMode='login';
+const modal=$('#authModal');
+function openAuth(mode='login'){
+  authMode=mode;
+  $('#tabLogin').setAttribute('aria-pressed',String(mode==='login'));
+  $('#tabRegister').setAttribute('aria-pressed',String(mode==='register'));
+  $('#fieldNama').hidden=mode!=='register';
+  $('#authSubmit').textContent=mode==='login'?'Masuk':'Daftar';
+  $('#authErr').textContent='';
+  modal.classList.add('on');
+}
+$('#openAuthBtn').onclick=()=>openAuth('login');
+$('#toLoginBtn').onclick=()=>openAuth('login');
+$('#closeModal').onclick=()=>modal.classList.remove('on');
+$('#tabLogin').onclick=()=>openAuth('login');
+$('#tabRegister').onclick=()=>openAuth('register');
+
+function syncAuthUI(){
+  const isAdmin=currentUser?.role==='admin';
+  $('#admin').hidden=!isAdmin;
+  $('#navAdminItem').hidden=!isAdmin;
+  $('#toGate').hidden=Boolean(currentUser);
+  $('#toQuiz').hidden=!currentUser;
+  if(currentUser){
+    $('#navAuth').innerHTML=`<span class="nav-user">${currentUser.nama} (${currentUser.nim})</span><button class="nav-btn out" id="logoutBtn">Keluar</button>`;
+    $('#logoutBtn').onclick=()=>{currentUser=null;localStorage.removeItem(K_CUR);syncAuthUI();};
+    $('#toUserInfo').textContent=`Mahasiswa: ${currentUser.nama} • ${currentUser.nim} • ${currentUser.kelas}`;
+  }else{
+    $('#navAuth').innerHTML=`<button class="nav-btn" id="openAuthBtn">Masuk / Daftar</button>`;
+    $('#openAuthBtn').onclick=()=>openAuth('login');
+  }
+}
+$('#authForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nim=$('#inNim').value.trim(),kelas=$('#inKelas').value.trim(),nama=$('#inNama').value.trim();
+  if(!nim||!kelas){$('#authErr').textContent='NIM dan Kelas wajib diisi.';return;}
+  if(nim.toLowerCase()===ADMIN_CRED.nim && kelas.toUpperCase()===ADMIN_CRED.kelas){
+    currentUser={...ADMIN_CRED,role:'admin'};
+  }else{
+    if(authMode==='register'&&!nama){$('#authErr').textContent='Nama lengkap wajib diisi saat daftar.';return;}
+    currentUser={nim,kelas:kelas.toUpperCase(),nama:nama||`Mahasiswa ${nim}`,role:'student'};
+  }
+  localStorage.setItem(K_CUR,JSON.stringify(currentUser));
+  modal.classList.remove('on');
+  syncAuthUI();
+});
+syncAuthUI();
 </script>
 </body>
 </html>
